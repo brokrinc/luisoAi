@@ -1,0 +1,47 @@
+name: Deploy stage
+
+on:
+  push:
+    branches:
+      - stage
+
+concurrency:
+  group: stage
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+          cp dist/index.html dist/404.html
+          echo stage.luiso.ai > dist/CNAME
+
+      - name: Publish stage.luiso.ai
+        env:
+          DEPLOY_KEY: ${{ secrets.STAGE_DEPLOY_KEY }}
+          STAGE_REPO: brokrinc/luisoAi-stage
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/luiso_stage
+          chmod 600 ~/.ssh/luiso_stage
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+          git -C dist init -b main
+          git -C dist config user.email "github-actions[bot]@users.noreply.github.com"
+          git -C dist config user.name "github-actions[bot]"
+          git -C dist add -A
+          git -C dist commit -m "Deploy stage"
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/luiso_stage -o IdentitiesOnly=yes" \
+            git -C dist push -f "git@github.com:${STAGE_REPO}.git" main

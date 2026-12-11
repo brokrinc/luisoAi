@@ -1,0 +1,1849 @@
+* { box-sizing: border-box; }
+      :root {
+        --black: #050505;
+        --panel: #0d0d0f;
+        --line: rgba(210, 214, 220, 0.16);
+        --silver: #d7dbe0;
+        --silver-dim: #9aa1a9;
+        --silver-faint: #6b727b;
+        --white: #f4f6f8;
+        /* The logo's own colours, as it lights up: green leaves,
+           warm gold trunk, ocean blue globe, brown roots, red apple. */
+        --logo-green: #2ecc71;
+        --logo-gold: #e8b84b;
+        --logo-blue: #30b0e0;
+        --logo-brown: #c98a4b;
+        --logo-red: #e02030;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--black);
+        color: var(--silver);
+        font-family: "Jost", system-ui, sans-serif;
+        font-weight: 300;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+      }
+      button, input { min-height: 2.75rem; font-family: inherit; }
+      img { display: block; max-width: 100%; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        text-align: center;
+        padding: 56px 24px 34px;
+        background:
+          radial-gradient(ellipse 70% 45% at 50% 0%, rgba(190, 198, 210, 0.10), transparent 70%),
+          var(--black);
+      }
+      /* The signature Luiso light travels the logo's lines, changing
+         colour by zone, before the whole mark lights up white. */
+      .hero .logo-stage {
+        position: relative;
+        width: min(269px, 57vw);
+        aspect-ratio: 1;
+        margin: 0 auto;
+      }
+      /* White line art on transparency — no background behind the
+         logo, so it sits directly on the page, never in a square. */
+      .hero .logo-stage { background: transparent; }
+      .hero .logo-stage img,
+      .hero .logo-stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+      }
+      /* The coloured line art is revealed on this canvas as the
+         current reaches each line, so the network lights up in its
+         own colours — green leaves, gold branches, blue globe,
+         brown roots, red apple — as the electricity spreads. */
+      .hero .logo-color {
+        opacity: 0;
+        pointer-events: none;
+        filter: saturate(1.4) brightness(1.22) drop-shadow(0 0 5px rgba(255, 255, 255, 0.35));
+      }
+      /* The ray heads themselves — the bright frontier of the
+         current inside every line it is travelling through,
+         painted only on the logo's own line pixels. */
+      .hero .logo-electric {
+        opacity: 0;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.75));
+      }
+      .hero .logo-glow {
+        opacity: 0;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.55));
+      }
+      .hero .logo-light {
+        position: absolute;
+        left: 62%;
+        top: 17%;
+        width: 34%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        opacity: 0;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        transform: translate(-50%, -50%);
+      }
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+        line-height: 1.12;
+        margin: 22px auto 0;
+        max-width: 16ch;
+        background: linear-gradient(180deg, #ffffff 0%, #cfd5dc 55%, #8d959f 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .taglines { margin: 26px auto 0; font-size: clamp(1rem, 2.6vw, 1.2rem); letter-spacing: 0.04em; }
+      .taglines p { margin: 4px 0; color: var(--silver); }
+      .taglines .dim { color: var(--silver-dim); }
+      .hero .rule {
+        width: 72px; height: 1px; margin: 36px auto 0;
+        background: linear-gradient(90deg, transparent, var(--silver-dim), transparent);
+      }
+
+      /* ---------- Waitlist ---------- */
+      .waitlist { max-width: 520px; margin: 40px auto 0; scroll-margin-top: 24px; }
+      .waitlist label {
+        display: block; font-size: 0.82rem; letter-spacing: 0.22em;
+        text-transform: uppercase; color: var(--silver-dim); margin-bottom: 14px;
+      }
+      .waitlist form { display: flex; gap: 10px; }
+      .waitlist input[type="email"] {
+        flex: 1; min-width: 0;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--white);
+        padding: 0 22px;
+        font-size: 1rem; font-weight: 300;
+        outline: none;
+      }
+      .waitlist input[type="email"]::placeholder { color: var(--silver-faint); }
+      .waitlist input[type="email"]:focus { border-color: rgba(215, 219, 224, 0.55); }
+      .waitlist button {
+        border: 1px solid rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b;
+        border-radius: 999px;
+        padding: 0 28px;
+        font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em;
+        cursor: pointer; white-space: nowrap;
+      }
+      .waitlist button:active { transform: translateY(1px); }
+      .waitlist .note { margin-top: 14px; font-size: 0.9rem; color: var(--silver-faint); min-height: 1.4em; }
+      .waitlist .note strong { color: var(--silver); font-weight: 500; }
+
+      /* ---------- Guide ---------- */
+      .guide-open {
+        margin-top: 10px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--silver);
+        border-radius: 999px;
+        padding: 0 26px;
+        font-size: 0.92rem; font-weight: 400; letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .guide-open:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .guide-open:focus-visible, .guide-close:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+
+      /* ---------- Traveling / Hosting / Helping selector ----------
+         A slide selector in the band below the hero buttons and
+         above the photo slider. Traveling is the page as it is;
+         Hosting and Helping switch the copy, examples and Apply
+         button to that path. The silver thumb slides between the
+         three, Next steps forward, and on phones a swipe on the
+         selector slides it too. */
+      .view-switch {
+        display: flex; align-items: stretch; justify-content: center;
+        gap: 10px; max-width: 560px; margin: 26px auto 0;
+      }
+      .view-segments {
+        position: relative; flex: 1; min-width: 0;
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .view-thumb {
+        position: absolute; top: 4px; bottom: 4px; left: 4px;
+        width: calc((100% - 8px) / 3);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.21, 1);
+      }
+      .view-segment {
+        position: relative; z-index: 1;
+        min-height: 2.75rem;
+        border: 0; background: transparent;
+        color: var(--silver-dim);
+        border-radius: 999px;
+        padding: 0 8px;
+        font-size: 0.92rem; font-weight: 400; letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+      .view-segment:hover { color: var(--white); }
+      .view-segment[aria-checked="true"] { color: #0a0a0b; font-weight: 500; }
+      .view-next {
+        flex: none;
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--silver);
+        border-radius: 999px;
+        padding: 0 20px;
+        font-size: 0.92rem; font-weight: 400; letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .view-next svg { width: 16px; height: 16px; }
+      .view-next:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .view-segment:focus-visible, .view-next:focus-visible,
+      .view-apply:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+      /* Hosting and Helping carry an Apply button under the
+         selector; Traveling books, so it has none. */
+      .view-apply {
+        margin-top: 16px;
+        border: 1px solid rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b;
+        border-radius: 999px;
+        padding: 0 30px;
+        font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .view-apply[hidden] { display: none; }
+      @media (max-width: 720px) {
+        .view-switch { gap: 8px; }
+        .view-segment { font-size: 0.85rem; padding: 0 4px; }
+        .view-next { padding: 0 14px; }
+      }
+      dialog.guide {
+        width: min(640px, calc(100vw - 32px));
+        max-height: calc(100dvh - 48px);
+        overflow-y: auto;
+        margin: auto;
+        padding: 0;
+        border: 1px solid rgba(215, 219, 224, 0.28);
+        border-radius: 24px;
+        background: var(--panel);
+        color: var(--silver);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      }
+      dialog.guide::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(4px); }
+      .guide-inner { padding: 40px 44px 44px; text-align: left; }
+      .guide-head {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+        padding-bottom: 22px; border-bottom: 1px solid var(--line);
+      }
+      .guide-head h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: clamp(2rem, 6vw, 2.7rem);
+        line-height: 1.1; color: var(--white); margin: 0;
+      }
+      .guide-head p { margin: 8px 0 0; color: var(--silver-dim); }
+      .guide-close {
+        flex: none; width: 2.75rem; height: 2.75rem;
+        border: 1px solid var(--line); border-radius: 50%;
+        background: transparent; color: var(--silver);
+        font-size: 1.25rem; line-height: 1; cursor: pointer;
+      }
+      .guide-close:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .guide section { padding: 28px 0 0; }
+      .guide h3 {
+        font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+        font-size: 0.85rem; color: var(--silver-dim); margin: 0 0 12px;
+      }
+      .guide p { margin: 0 0 12px; font-size: 1.05rem; }
+      .guide p:last-child { margin-bottom: 0; }
+      .guide-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+      .guide-steps li { display: flex; gap: 18px; align-items: baseline; }
+      .guide-steps .n {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2rem; line-height: 1; font-weight: 500; color: var(--white);
+        min-width: 1.2em; text-align: center;
+      }
+      .guide-steps strong { color: var(--white); font-weight: 500; }
+      .guide-bookings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+      .guide-bookings li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+      .guide .closing { font-size: clamp(1.5rem, 4.5vw, 2rem); margin-top: 36px; }
+
+      /* ---------- Photo slider ---------- */
+      .slider {
+        max-width: 1080px; margin: 24px auto 0; padding: 0 24px;
+      }
+      .slider-frame {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--panel);
+        aspect-ratio: 16 / 9;
+        touch-action: pan-y;
+      }
+      .slider-track {
+        display: flex; height: 100%;
+        transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.21, 1);
+      }
+      .slide { position: relative; flex: 0 0 100%; margin: 0; height: 100%; overflow: hidden; }
+      .slide img {
+        width: 100%; height: 100%; object-fit: cover;
+        filter: saturate(0.88) contrast(1.05);
+        user-select: none; -webkit-user-drag: none;
+      }
+      .slide::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, transparent 42%, rgba(0, 0, 0, 0.72) 100%);
+        pointer-events: none;
+      }
+      .slide-caption {
+        position: absolute; left: clamp(22px, 4vw, 44px); bottom: clamp(20px, 4vw, 38px);
+        z-index: 2; pointer-events: none; text-align: left;
+      }
+      .slide-caption .slide-label {
+        display: block;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: clamp(2rem, 5vw, 3.2rem);
+        line-height: 1.05; color: var(--white);
+      }
+      .slide-caption .slide-line {
+        display: block; margin-top: 4px;
+        font-size: clamp(0.95rem, 2vw, 1.1rem); letter-spacing: 0.06em; color: var(--silver);
+      }
+      .slider-arrow {
+        position: absolute; top: 50%; z-index: 3;
+        width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
+        transform: translateY(-50%);
+        border: 1px solid rgba(215, 219, 224, 0.4); border-radius: 50%;
+        background: rgba(5, 5, 5, 0.45); color: var(--white);
+        display: grid; place-items: center; cursor: pointer;
+        backdrop-filter: blur(4px);
+      }
+      .slider-arrow:hover { border-color: rgba(215, 219, 224, 0.8); background: rgba(5, 5, 5, 0.65); }
+      .slider-arrow:focus-visible, .slider-dot:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+      .slider-prev { left: 16px; }
+      .slider-next { right: 16px; }
+      .slider-arrow svg { width: 18px; height: 18px; }
+      .slider-meta {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-top: 14px; padding: 0 2px;
+      }
+      .slider-count {
+        font-size: 0.85rem; letter-spacing: 0.22em; color: var(--silver-faint);
+        font-variant-numeric: tabular-nums;
+      }
+      .slider-dots { display: flex; gap: 2px; }
+      .slider-dot {
+        width: 2rem; height: 2rem; min-height: 2rem; padding: 0;
+        border: 0; background: transparent; cursor: pointer;
+        display: grid; place-items: center;
+      }
+      .slider-dot::after {
+        content: ""; width: 22px; height: 1px;
+        background: rgba(215, 219, 224, 0.28);
+        transition: background 0.3s ease;
+      }
+      .slider-dot[aria-current="true"]::after { background: var(--white); }
+      /* Clones of the first three slides let the desktop row loop
+         seamlessly; they never show in the single-slide layout. */
+      .slide-clone { display: none; }
+
+      /* Desktop: three smaller pictures side by side inside the
+         same thin silver frame, scrolled one at a time with the
+         arrows. Phone and tablet keep the single large slide. */
+      @media (min-width: 1025px) {
+        .slider-frame {
+          aspect-ratio: auto;
+          padding: 14px;
+        }
+        .slider-track { height: auto; gap: 14px; }
+        .slide {
+          flex: 0 0 calc((100% - 28px) / 3);
+          height: auto;
+          aspect-ratio: 4 / 5;
+          border: 1px solid var(--line);
+          border-radius: 14px;
+        }
+        .slide-clone { display: block; }
+        .slide-caption { left: 20px; right: 16px; bottom: 18px; }
+        .slide-caption .slide-label { font-size: 2rem; }
+        .slide-caption .slide-line { font-size: 0.95rem; }
+        .slider-prev { left: 26px; }
+        .slider-next { right: 26px; }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 84px 0 8px; }
+      .section-head { text-align: center; margin-bottom: 44px; }
+      .section-head h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: clamp(2rem, 5vw, 3rem);
+        color: var(--white); margin: 0; line-height: 1.15;
+      }
+      .section-head p { color: var(--silver-dim); margin: 12px auto 0; max-width: 52ch; }
+      /* The services intro, as in Luis's screenshot: the thin
+         rainbow logo-rule above, then thin silver text on black,
+         centred over two lines. */
+      .section-head p.services-intro {
+        margin-top: 22px;
+        max-width: none;
+        font-size: clamp(1rem, 4.3vw, 1.45rem);
+        font-weight: 300;
+        line-height: 1.55;
+        letter-spacing: 0.01em;
+        color: var(--silver);
+        text-align: center;
+      }
+      .services-intro span { display: block; }
+      /* A thin rule under each section heading carrying the same
+         current as the logo: its colours — green, gold, ocean
+         blue, brown, red — flowing along the line like electricity.
+         Unlike the logo, which lights up once and settles, the
+         colours here keep moving, looping forever. The gradient
+         tile is exactly the rule's width and ends where it begins
+         (green), so each loop joins seamlessly. */
+      .logo-rule {
+        position: relative;
+        overflow: hidden;
+        width: 120px; height: 1px; margin: 20px auto 0;
+        background: linear-gradient(90deg,
+          var(--logo-green) 0%,
+          var(--logo-gold) 20%,
+          var(--logo-blue) 40%,
+          var(--logo-brown) 60%,
+          var(--logo-red) 80%,
+          var(--logo-green) 100%);
+        background-size: 120px 100%;
+        background-repeat: repeat-x;
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.14), 0 0 3px rgba(48, 176, 224, 0.25);
+        animation: logo-current 2.6s linear infinite;
+        animation-delay: var(--rule-delay, 0s);
+      }
+      /* The bright head of the current, travelling the line the
+         way the ray heads travel the logo's lines. */
+      .logo-rule::after {
+        content: "";
+        position: absolute;
+        top: 0; left: -36px;
+        width: 36px; height: 100%;
+        background: linear-gradient(90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.85) 50%,
+          transparent 100%);
+        opacity: 0.65;
+        animation: logo-current-head 2.6s linear infinite;
+        animation-delay: var(--rule-delay, 0s);
+      }
+      @keyframes logo-current {
+        from { background-position: 0 0; }
+        to { background-position: 120px 0; }
+      }
+      @keyframes logo-current-head {
+        from { transform: translateX(0); }
+        to { transform: translateX(156px); }
+      }
+      /* Each rule runs at its own phase, so the current is never
+         in lockstep down the page. */
+      main > section:nth-of-type(2) { --rule-delay: -0.52s; }
+      main > section:nth-of-type(3) { --rule-delay: -1.04s; }
+      main > section:nth-of-type(4) { --rule-delay: -1.56s; }
+      .eden { --rule-delay: -2.08s; }
+
+      .services {
+        list-style: none; margin: 0; padding: 0;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      }
+      .services li {
+        display: inline-flex; align-items: center; gap: 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 12px 24px;
+        font-size: 1rem; letter-spacing: 0.05em; color: var(--silver);
+        background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+        white-space: nowrap;
+      }
+      /* Thin white line icons, in the logo's own line style. */
+      .services li svg {
+        width: 21px; height: 21px; flex: none;
+        color: var(--white);
+      }
+      .services li.oncall { border-color: rgba(215, 219, 224, 0.45); color: var(--white); }
+      /* Services grouped by category: a small heading over each
+         cluster of pills, flanked by thin silver rules. */
+      .service-groups {
+        display: grid; gap: 40px;
+        max-width: 940px; margin: 0 auto;
+      }
+      .service-group h3 {
+        display: flex; align-items: center; gap: 20px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: 1.5rem; line-height: 1.15;
+        color: var(--white);
+        text-align: center;
+        margin: 0 0 20px;
+      }
+      .service-group h3::before,
+      .service-group h3::after {
+        content: ""; flex: 1; height: 1px;
+      }
+      .service-group h3::before {
+        background: linear-gradient(90deg, transparent, var(--line));
+      }
+      .service-group h3::after {
+        background: linear-gradient(90deg, var(--line), transparent);
+      }
+      @media (max-width: 720px) {
+        .service-groups { gap: 34px; }
+        .service-group h3 { gap: 14px; font-size: 1.35rem; margin-bottom: 16px; }
+        .services { gap: 10px; }
+        .services li { padding: 11px 18px; }
+      }
+
+      /* ---------- Traveling / Hosting / Helping paths ---------- */
+      .paths {
+        list-style: none; margin: 0; padding: 0;
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+      }
+      .paths > li { display: flex; flex-direction: column; padding: 34px 30px 6px; text-align: left; }
+      .paths > li + li { border-left: 1px solid var(--line); }
+      .paths h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: 2rem; line-height: 1.1;
+        color: var(--white); margin: 0 0 12px;
+      }
+      .paths p { margin: 0; color: var(--silver-dim); font-size: 1.02rem; }
+      .paths .path-examples-label {
+        margin-top: 24px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: 1.25rem; line-height: 1.2;
+        color: var(--silver);
+      }
+      .path-examples {
+        list-style: none; margin: 12px 0 0; padding: 0;
+      }
+      .path-examples li {
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+        color: var(--silver-dim); font-size: 0.98rem; line-height: 1.55;
+      }
+      .path-examples li:last-child { border-bottom: 1px solid var(--line); }
+      .path-examples { margin-bottom: 22px; }
+      /* Only Hosting and Helping apply — Traveling books, so it
+         carries no button. The pill matches the page's other
+         quiet outline buttons. */
+      .path-apply {
+        align-self: flex-start;
+        margin-top: auto;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--silver);
+        border-radius: 999px;
+        padding: 0 30px;
+        font-size: 0.92rem; font-weight: 400; letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .path-apply:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .path-apply:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+      @media (max-width: 720px) {
+        .paths { grid-template-columns: 1fr; }
+        .paths > li { padding: 28px 4px 4px; }
+        .paths > li + li { border-left: 0; border-top: 1px solid var(--line); margin-top: 28px; }
+      }
+      /* In the Hosting or Helping view the paths section shows
+         only that path — its examples and Apply button — centred
+         in the same structure. Traveling shows all three. */
+      body[data-view="hosting"] .paths,
+      body[data-view="helping"] .paths {
+        grid-template-columns: minmax(0, 560px);
+        justify-content: center;
+      }
+      body[data-view="hosting"] .paths > li:not([data-path="hosting"]),
+      body[data-view="helping"] .paths > li:not([data-path="helping"]) {
+        display: none;
+      }
+      body[data-view="hosting"] .paths > li[data-path="hosting"],
+      body[data-view="helping"] .paths > li[data-path="helping"] {
+        border-left: 0; border-top: 0; margin-top: 0;
+      }
+
+      /* ---------- Trust ---------- */
+      .trust { text-align: center; }
+      .trust-inner {
+        max-width: 760px; margin: 0 auto;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 52px 28px 56px;
+      }
+      .trust h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.15; color: var(--white); margin: 0;
+      }
+      .trust-lines {
+        list-style: none; margin: 34px auto 0; padding: 0;
+        display: grid; gap: 24px;
+      }
+      .trust-lines li {
+        max-width: 58ch; margin: 0 auto;
+        color: var(--silver-dim); font-size: 1.08rem;
+      }
+      .trust-lines li + li::before {
+        content: ""; display: block;
+        width: 36px; height: 1px; margin: 0 auto 24px;
+        background: linear-gradient(90deg, transparent, var(--silver-faint), transparent);
+      }
+      @media (max-width: 720px) {
+        .trust-inner { padding: 44px 8px 48px; }
+        .trust-lines { gap: 22px; margin-top: 30px; }
+        .trust-lines li { font-size: 1.02rem; }
+        .trust-lines li + li::before { margin-bottom: 22px; }
+      }
+
+      /* ---------- Treasure ---------- */
+      .treasure-cards {
+        list-style: none; margin: 0 auto; padding: 0;
+        max-width: 920px;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      }
+      .treasure-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 28px 26px 30px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.008));
+        text-align: left;
+      }
+      /* The example tags light up in the logo's colours — thin
+         coloured line, no fill, a soft glow like the logo's light. */
+      .treasure-card .tag {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+        color: var(--silver-faint);
+        background: transparent;
+      }
+      .treasure-card .tag-green {
+        color: var(--logo-green);
+        border-color: rgba(46, 204, 113, 0.65);
+        box-shadow: 0 0 12px rgba(46, 204, 113, 0.22);
+        text-shadow: 0 0 8px rgba(46, 204, 113, 0.45);
+      }
+      .treasure-card .tag-blue {
+        color: var(--logo-blue);
+        border-color: rgba(48, 176, 224, 0.65);
+        box-shadow: 0 0 12px rgba(48, 176, 224, 0.22);
+        text-shadow: 0 0 8px rgba(48, 176, 224, 0.45);
+      }
+      .treasure-card .tag-gold {
+        color: var(--logo-gold);
+        border-color: rgba(232, 184, 75, 0.65);
+        box-shadow: 0 0 12px rgba(232, 184, 75, 0.22);
+        text-shadow: 0 0 8px rgba(232, 184, 75, 0.45);
+      }
+      .treasure-card h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: 1.65rem; line-height: 1.2;
+        color: var(--white); margin: 20px 0 10px;
+      }
+      .treasure-card p { margin: 0; color: var(--silver-dim); font-size: 1rem; }
+
+      /* ---------- Eden ---------- */
+      .eden { text-align: center; padding: 120px 24px 8px; }
+      .eden .rule {
+        width: 72px; height: 1px; margin: 0 auto 44px;
+        background: linear-gradient(90deg, transparent, var(--silver-dim), transparent);
+      }
+      .eden h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15;
+        color: var(--white); margin: 0;
+      }
+      .eden p { color: var(--silver-dim); margin: 16px auto 0; max-width: 44ch; }
+      .eden-open {
+        margin-top: 30px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--silver);
+        border-radius: 999px;
+        padding: 0 26px;
+        font-size: 0.92rem; font-weight: 400; letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .eden-open:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .eden-open:focus-visible, .eden-close:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+      dialog.eden-dialog {
+        width: min(520px, calc(100vw - 32px));
+        max-height: calc(100dvh - 48px);
+        overflow-y: auto;
+        margin: auto;
+        padding: 0;
+        border: 1px solid rgba(215, 219, 224, 0.28);
+        border-radius: 24px;
+        background: var(--panel);
+        color: var(--silver);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      }
+      dialog.eden-dialog::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(4px); }
+      .eden-inner { position: relative; padding: 48px 44px 44px; text-align: center; }
+      .eden-inner h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1.15;
+        color: var(--white); margin: 0 0 18px;
+      }
+      .eden-inner p { margin: 0 0 12px; font-size: 1.05rem; }
+      .eden-inner p:last-child { margin-bottom: 0; }
+      .eden-close {
+        position: absolute; top: 16px; right: 16px;
+        width: 2.75rem; height: 2.75rem;
+        border: 1px solid var(--line); border-radius: 50%;
+        background: transparent; color: var(--silver);
+        font-size: 1.25rem; line-height: 1; cursor: pointer;
+      }
+      .eden-close:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .eden-form { margin-top: 30px; text-align: left; }
+      .eden-form label {
+        display: block; font-size: 0.82rem; letter-spacing: 0.22em;
+        text-transform: uppercase; color: var(--silver-dim); margin-bottom: 12px;
+      }
+      .eden-form input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--white);
+        padding: 0 22px;
+        font-size: 1rem; font-weight: 300; letter-spacing: 0.06em;
+        text-align: center;
+        outline: none;
+      }
+      .eden-form input::placeholder { color: var(--silver-faint); letter-spacing: normal; }
+      .eden-form input:focus { border-color: rgba(215, 219, 224, 0.55); }
+      .eden-continue {
+        width: 100%; margin-top: 12px;
+        border: 1px solid rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b;
+        border-radius: 999px;
+        padding: 0 28px;
+        font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .eden-continue:active { transform: translateY(1px); }
+      .eden-divider {
+        display: flex; align-items: center; gap: 16px;
+        margin: 28px 0 22px;
+        color: var(--silver-faint); font-size: 0.85rem; letter-spacing: 0.14em;
+      }
+      .eden-divider::before, .eden-divider::after {
+        content: ""; flex: 1; height: 1px; background: var(--line);
+      }
+      .eden-inner .eden-already { margin: 0 0 14px; color: var(--silver-dim); font-size: 1rem; }
+      .eden-login {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--silver);
+        border-radius: 999px;
+        padding: 0 26px;
+        font-size: 0.92rem; font-weight: 400; letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .eden-login:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .eden-continue:focus-visible, .eden-login:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+      .eden-inner .eden-note {
+        margin: 18px 0 0; font-size: 0.92rem; color: var(--silver-faint);
+        min-height: 1.5em;
+      }
+      @media (max-width: 720px) {
+        .treasure-cards { grid-template-columns: 1fr; }
+        .eden { padding-top: 88px; }
+        .eden-inner { padding: 44px 26px 36px; }
+      }
+
+      /* ---------- How it works ---------- */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+      .step { text-align: center; padding: 0 8px; }
+      .step .num {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 3.4rem; line-height: 1; font-weight: 500;
+        background: linear-gradient(180deg, #ffffff, #7e868f);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .step h3 { font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.85rem; color: var(--silver-dim); margin: 18px 0 10px; }
+      .step p { margin: 0; font-size: 1.08rem; color: var(--silver); }
+      /* Booking steps carry longer titles than Plan / Ask / Relax,
+         so they are set in the serif at reading size instead of
+         small tracked capitals. */
+      .booking-steps { list-style: none; margin: 0; padding: 0; }
+      .booking-steps h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.55rem; line-height: 1.2;
+        letter-spacing: normal; text-transform: none;
+        color: var(--white);
+      }
+      .booking-steps p { color: var(--silver-dim); }
+
+      /* ---------- Inside Luiso ---------- */
+      /* A preview of the app itself: the Ask Luiso message bar,
+         the five-page menu bar under it, and the selected page
+         below that — every page ending in Join waitlist. */
+      main > section.inside-section { --rule-delay: -0.78s; }
+      main > section:nth-of-type(5) { --rule-delay: -1.56s; }
+      .inside-app {
+        max-width: 680px; margin: 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 22px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
+        text-align: left;
+      }
+      .inside-ask {
+        display: flex; align-items: center; gap: 14px;
+        width: 100%;
+        min-height: 3.75rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--silver-faint);
+        padding: 0 10px 0 18px;
+        font-size: 1.05rem; font-weight: 300; letter-spacing: 0.03em;
+        text-align: left;
+        cursor: pointer;
+      }
+      .inside-ask img { width: 30px; height: 30px; object-fit: contain; flex: none; }
+      .inside-ask .inside-ask-text { flex: 1; min-width: 0; }
+      .inside-ask .inside-ask-send {
+        flex: none;
+        width: 2.5rem; height: 2.5rem;
+        border: 1px solid rgba(215, 219, 224, 0.45);
+        border-radius: 50%;
+        display: grid; place-items: center;
+        color: var(--silver);
+      }
+      .inside-ask .inside-ask-send svg { width: 17px; height: 17px; }
+      .inside-ask:hover { border-color: rgba(215, 219, 224, 0.5); color: var(--silver-dim); }
+      .inside-ask:focus-visible, .inside-tab:focus-visible, .inside-join:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+      .inside-menu {
+        display: flex; gap: 4px;
+        margin-top: 14px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .inside-tab {
+        flex: 1 1 0; min-width: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        min-height: 4rem;
+        border: 0; border-radius: 999px;
+        background: transparent;
+        color: var(--silver-dim);
+        padding: 10px 2px 8px;
+        font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+        cursor: pointer;
+      }
+      .inside-tab svg { width: 25px; height: 25px; flex: none; }
+      .inside-tab img { width: 29px; height: 29px; object-fit: contain; flex: none; opacity: 0.62; }
+      .inside-tab:hover { color: var(--white); }
+      .inside-tab:hover img { opacity: 0.9; }
+      /* The selected page sits on a soft grey pill, as in the
+         reference menu bar. */
+      .inside-tab[aria-selected="true"] {
+        background: linear-gradient(180deg, rgba(215, 219, 224, 0.24), rgba(215, 219, 224, 0.14));
+        color: var(--white);
+      }
+      .inside-tab[aria-selected="true"] img { opacity: 1; }
+      .inside-panel {
+        display: flex; flex-direction: column;
+        min-height: 352px;
+        padding: 34px 14px 6px;
+      }
+      .inside-panel[hidden] { display: none; }
+      .inside-panel h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: 2.1rem; line-height: 1.1;
+        color: var(--white); margin: 0;
+      }
+      .inside-panel .inside-lead {
+        margin: 10px 0 0;
+        font-size: 1.12rem; color: var(--silver);
+      }
+      .inside-lines {
+        list-style: none; margin: 22px 0 30px; padding: 0;
+      }
+      .inside-lines li {
+        padding: 11px 0;
+        border-top: 1px solid var(--line);
+        color: var(--silver-dim); font-size: 1.02rem;
+      }
+      .inside-lines li:last-child { border-bottom: 1px solid var(--line); }
+      /* Every page view ends the same way: the silver Join
+         waitlist pill, pinned to the foot of the page. */
+      .inside-join {
+        margin-top: auto;
+        width: 100%;
+        min-height: 3.25rem;
+        border: 1px solid rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b;
+        border-radius: 999px;
+        padding: 0 28px;
+        font-size: 0.95rem; font-weight: 500; letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .inside-join:hover { border-color: rgba(215, 219, 224, 0.9); }
+      .inside-join:active { transform: translateY(1px); }
+      @media (max-width: 720px) {
+        .inside-app { padding: 16px; border-radius: 24px; }
+        .inside-ask { min-height: 3.5rem; padding-left: 14px; font-size: 1rem; }
+        .inside-ask img { width: 27px; height: 27px; }
+        .inside-menu { gap: 2px; padding: 5px; }
+        .inside-tab { min-height: 3.75rem; font-size: 0.57rem; letter-spacing: 0.02em; }
+        .inside-tab svg { width: 23px; height: 23px; }
+        .inside-tab img { width: 26px; height: 26px; }
+        .inside-panel { min-height: 368px; padding: 28px 4px 2px; }
+        .inside-panel h3 { font-size: 1.9rem; }
+      }
+
+      .closing {
+        text-align: center;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: clamp(1.9rem, 5vw, 2.9rem);
+        color: var(--white);
+        margin: 72px auto 0;
+      }
+
+      footer {
+        margin-top: 96px;
+        border-top: 1px solid var(--line);
+        padding: 40px 24px 48px;
+        text-align: center;
+        color: var(--silver-faint);
+        font-size: 0.92rem; letter-spacing: 0.06em;
+      }
+      footer .brand { color: var(--silver); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.85rem; }
+      footer p { margin: 8px 0 0; }
+
+      footer .footer-links { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+      footer .footer-links a {
+        color: var(--silver-dim); text-decoration: none;
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+        border-bottom: 1px solid var(--line);
+      }
+      footer .footer-links a:hover { color: var(--white); border-color: rgba(215, 219, 224, 0.55); }
+      footer .footer-links a:focus-visible, .terms-back:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+
+      /* ---------- Terms & Conditions page ---------- */
+      .terms-page { max-width: 760px; margin: 0 auto; padding: 56px 24px 116px; text-align: left; }
+      .terms-back {
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+        color: var(--silver-dim); text-decoration: none; letter-spacing: 0.04em;
+      }
+      .terms-back:hover { color: var(--white); }
+      .terms-page .terms-logo { width: 64px; height: auto; margin: 28px 0 24px; }
+      .terms-page h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: clamp(2.2rem, 6vw, 3.4rem);
+        line-height: 1.12; color: var(--white); margin: 0;
+      }
+      .terms-draft {
+        margin: 24px 0 0; padding: 16px 20px;
+        border: 1px solid rgba(215, 219, 224, 0.4); border-radius: 14px;
+        color: var(--silver); background: rgba(255, 255, 255, 0.04);
+      }
+      .terms-draft strong { color: var(--white); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.82rem; }
+      .terms-updated { color: var(--silver-faint); margin: 16px 0 0; font-size: 0.95rem; }
+      .terms-page h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: 1.65rem; line-height: 1.2;
+        color: var(--white); margin: 40px 0 10px;
+      }
+      .terms-page p, .terms-page li { color: var(--silver-dim); }
+      .terms-page p { margin: 0 0 12px; }
+      .terms-page ul { margin: 0 0 12px; padding-left: 22px; }
+      .terms-page li { margin: 6px 0; }
+      .terms-page .terms-rule { width: 72px; height: 1px; margin: 44px 0 0; background: linear-gradient(90deg, var(--silver-dim), transparent); }
+      @media (max-width: 720px) {
+        .terms-page { padding: 36px 20px 116px; }
+      }
+
+      /* ---------- Ask Luiso chat ---------- */
+      /* Room at the foot of the page so the floating button never
+         sits over the footer text. */
+      footer { padding-bottom: 116px; }
+      /* The bubble's stroke carries the same current as the logo
+         and the divider rules: green, gold, ocean blue, brown and
+         red flowing around the pill, looping forever, with the
+         bright head of the current travelling the ring. The ring
+         is a masked conic gradient whose angle rotates; where
+         @property is unsupported it rests as a still rainbow ring. */
+      @property --ask-angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+      .chat-open {
+        --ask-angle: 0deg;
+        position: fixed; z-index: 60;
+        right: 20px;
+        bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: inline-flex; align-items: center; gap: 10px;
+        border: 1px solid transparent;
+        background: var(--panel);
+        color: var(--white);
+        border-radius: 999px;
+        padding: 0 22px 0 14px;
+        min-height: 3.25rem;
+        font-size: 0.95rem; font-weight: 400; letter-spacing: 0.08em;
+        cursor: pointer;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+      }
+      .chat-open::before, .chat-open::after {
+        content: "";
+        position: absolute; inset: -1px;
+        border-radius: inherit;
+        padding: 1.5px;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+        animation: ask-current 3.6s linear infinite;
+      }
+      .chat-open::before {
+        background: conic-gradient(from var(--ask-angle),
+          var(--logo-green) 0%,
+          var(--logo-gold) 20%,
+          var(--logo-blue) 40%,
+          var(--logo-brown) 60%,
+          var(--logo-red) 80%,
+          var(--logo-green) 100%);
+        transition: filter 0.25s ease;
+      }
+      /* The bright head of the current, as on the divider rules. */
+      .chat-open::after {
+        background: conic-gradient(from var(--ask-angle),
+          transparent 0deg,
+          rgba(255, 255, 255, 0.9) 14deg,
+          transparent 34deg,
+          transparent 360deg);
+        opacity: 0.65;
+      }
+      @keyframes ask-current {
+        to { --ask-angle: 360deg; }
+      }
+      .chat-open img { width: 30px; height: 30px; object-fit: contain; }
+      .chat-open:hover::before { filter: brightness(1.3); }
+      .chat-open:focus-visible, .chat-close:focus-visible,
+      .chat-chip:focus-visible, .chat-send:focus-visible,
+      .chat-action:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 3px;
+      }
+      .chat-panel {
+        position: fixed; z-index: 61;
+        right: 20px;
+        bottom: calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: min(384px, calc(100vw - 32px));
+        max-height: min(600px, calc(100dvh - 124px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))));
+        display: flex; flex-direction: column;
+        border: 1px solid rgba(215, 219, 224, 0.32);
+        border-radius: 22px;
+        background: var(--panel);
+        color: var(--silver);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+        overflow: hidden;
+        animation: chat-in 0.28s cubic-bezier(0.22, 0.61, 0.21, 1);
+      }
+      .chat-panel[hidden] { display: none; }
+      @keyframes chat-in {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .chat-head {
+        display: flex; align-items: center; gap: 12px;
+        padding: 16px 18px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .chat-head img { width: 38px; height: 38px; object-fit: contain; flex: none; }
+      .chat-head h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: 1.65rem; line-height: 1.1;
+        color: var(--white); margin: 0;
+      }
+      .chat-head p { margin: 2px 0 0; font-size: 0.86rem; color: var(--silver-dim); }
+      .chat-close {
+        margin-left: auto; flex: none;
+        width: 2.75rem; height: 2.75rem;
+        border: 1px solid var(--line); border-radius: 50%;
+        background: transparent; color: var(--silver);
+        font-size: 1.25rem; line-height: 1; cursor: pointer;
+      }
+      .chat-close:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .chat-messages {
+        flex: 1; min-height: 0; overflow-y: auto;
+        padding: 18px;
+        display: flex; flex-direction: column; gap: 10px;
+        scrollbar-width: thin; scrollbar-color: rgba(215, 219, 224, 0.3) transparent;
+      }
+      .chat-msg {
+        max-width: 88%;
+        padding: 11px 16px;
+        border-radius: 18px;
+        font-size: 0.98rem; line-height: 1.55;
+        white-space: pre-line;
+        overflow-wrap: break-word;
+      }
+      .chat-msg.from-luiso {
+        align-self: flex-start;
+        border: 1px solid var(--line);
+        border-bottom-left-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--silver);
+      }
+      .chat-msg.from-user {
+        align-self: flex-end;
+        border: 1px solid rgba(215, 219, 224, 0.5);
+        border-bottom-right-radius: 6px;
+        background: linear-gradient(180deg, #eceff3, #c3cad2);
+        color: #0a0a0b;
+      }
+      .chat-msg.typing { color: var(--silver-faint); letter-spacing: 0.3em; }
+      /* Action under an answer — the same silver pill as the
+         waitlist button it leads to. */
+      .chat-action {
+        display: flex; align-items: center; justify-content: center;
+        width: fit-content;
+        margin-top: 12px;
+        min-height: 2.75rem;
+        border: 1px solid rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b;
+        border-radius: 999px;
+        padding: 0 22px;
+        font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em;
+        cursor: pointer; white-space: nowrap;
+      }
+      .chat-action:hover { border-color: rgba(215, 219, 224, 0.9); }
+      .chat-action:active { transform: translateY(1px); }
+      /* Phone + code login before the interview, and the
+         returning applicant's status — same thin silver line
+         and serif heading as the picker and review form. */
+      .otp-card, .application-status {
+        align-self: stretch;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        border-bottom-left-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 20px 18px 18px;
+      }
+      .otp-card h3, .application-status h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: 1.55rem; line-height: 1.15;
+        color: var(--white); margin: 0;
+        outline: none;
+      }
+      .otp-intro, .status-intro {
+        margin: 6px 0 0; font-size: 0.92rem; line-height: 1.5;
+        color: var(--silver-dim);
+      }
+      .otp-field { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+      .otp-field label { font-size: 0.82rem; letter-spacing: 0.06em; color: var(--silver-dim); }
+      .otp-field input {
+        width: 100%; min-width: 0;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--white);
+        padding: 0 18px;
+        font: inherit; font-size: 1rem; font-weight: 300;
+        outline: none;
+      }
+      .otp-field input::placeholder { color: var(--silver-faint); }
+      .otp-field input:focus { border-color: rgba(215, 219, 224, 0.55); }
+      .otp-field input[aria-invalid="true"] { border-color: rgba(232, 120, 110, 0.75); }
+      .otp-field input.otp-code {
+        text-align: center;
+        font-size: 1.3rem; letter-spacing: 0.35em; text-indent: 0.35em;
+      }
+      .otp-error {
+        margin: 12px 0 0; font-size: 0.9rem; line-height: 1.5;
+        color: #eba79f;
+      }
+      .otp-error[hidden] { display: none; }
+      .otp-submit { width: 100%; margin-top: 16px; }
+      .otp-note {
+        margin: 12px 0 0; text-align: center;
+        font-size: 0.82rem; line-height: 1.45; color: var(--silver-faint);
+      }
+      .otp-secondary {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+      }
+      .otp-link-button {
+        flex: 1 1 auto; min-height: 2.5rem; padding: 0 14px;
+        border: 1px solid var(--line); background: transparent;
+        color: var(--silver); border-radius: 999px;
+        font: inherit; font-size: 0.88rem; font-weight: 300; letter-spacing: 0.03em;
+        cursor: pointer; white-space: nowrap;
+      }
+      .otp-link-button:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .otp-link-button:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 2px;
+      }
+      .status-notice {
+        margin: 12px 0 0; font-size: 0.92rem; line-height: 1.5; color: var(--silver);
+      }
+      .status-summary { margin: 18px 0 0; }
+      .status-summary div {
+        display: grid; grid-template-columns: 104px 1fr; gap: 12px;
+        padding: 9px 0;
+        border-top: 1px solid var(--line);
+      }
+      .status-summary dt {
+        font-size: 0.82rem; letter-spacing: 0.06em; color: var(--silver-dim);
+      }
+      .status-summary dd {
+        margin: 0; font-size: 0.95rem; line-height: 1.45; color: var(--silver);
+        overflow-wrap: break-word;
+      }
+      .status-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+      .status-actions .chat-action { width: 100%; margin-top: 0; }
+      .status-actions .otp-link-button { width: 100%; }
+      .status-preview {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        margin-top: 18px; padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 0.82rem; color: var(--silver-faint);
+      }
+      /* The applicant's profile: what they see after logging in
+         and finishing the application. Status sits at the very
+         top, then photo and name, then everything collected —
+         same thin silver line and serif headings as the review
+         form. The panel widens for it like the review form. */
+      .chat-panel.profile-open {
+        width: min(560px, calc(100vw - 32px));
+        max-height: min(760px, calc(100dvh - 124px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))));
+      }
+      /* No overflow:hidden here — in the chat's flex column it
+         would let the card shrink and clip its own content. */
+      .applicant-profile { padding: 0; }
+      .profile-status {
+        padding: 18px;
+        border-radius: 17px 17px 0 0;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .profile-status-top {
+        display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; gap: 8px;
+      }
+      .profile-status-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 2rem; padding: 0 14px;
+        border: 1px solid rgba(215, 219, 224, 0.55);
+        border-radius: 999px;
+        font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+        color: var(--white);
+      }
+      .profile-status-pill::before {
+        content: ""; flex: none;
+        width: 7px; height: 7px; border-radius: 50%;
+        border: 1px solid var(--silver);
+      }
+      .profile-status-pill.on-list {
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b;
+      }
+      .profile-status-pill.on-list::before {
+        background: #0a0a0b; border-color: #0a0a0b;
+      }
+      .profile-role {
+        font-size: 0.85rem; letter-spacing: 0.04em;
+        color: var(--silver-faint);
+      }
+      .profile-status h3 { margin-top: 14px; font-size: 1.7rem; }
+      .profile-status .status-intro { margin-top: 6px; }
+      .applicant-profile .status-notice { padding: 14px 18px 0; margin: 0; }
+      .profile-identity {
+        display: flex; align-items: center; gap: 16px;
+        padding: 20px 18px 6px;
+      }
+      .profile-photo {
+        flex: none; width: 84px; height: 84px; border-radius: 50%;
+        border: 1px solid rgba(215, 219, 224, 0.4);
+        display: grid; place-items: center; overflow: hidden;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2rem; color: var(--silver);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .profile-photo img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+      }
+      .profile-identity-text { min-width: 0; }
+      .profile-name {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: 1.9rem; line-height: 1.1;
+        color: var(--white); margin: 0; overflow-wrap: break-word;
+      }
+      .profile-title {
+        margin: 4px 0 0; font-size: 0.95rem; line-height: 1.45;
+        color: var(--silver-dim); overflow-wrap: break-word;
+      }
+      .profile-section { padding: 12px 18px 2px; }
+      .profile-section-title {
+        margin: 10px 0 2px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: 1.2rem; line-height: 1.15; color: var(--silver);
+      }
+      .profile-rows { margin: 0; }
+      .profile-rows > div {
+        display: grid; grid-template-columns: 122px 1fr; gap: 12px;
+        padding: 9px 0;
+        border-top: 1px solid var(--line);
+      }
+      .profile-rows dt {
+        font-size: 0.82rem; letter-spacing: 0.06em;
+        color: var(--silver-dim);
+      }
+      .profile-rows dd {
+        margin: 0; min-width: 0;
+        font-size: 0.95rem; line-height: 1.5; color: var(--silver);
+        white-space: pre-line; overflow-wrap: break-word;
+      }
+      .profile-rows dd.profile-empty { color: var(--silver-faint); }
+      .profile-link {
+        color: var(--white);
+        text-decoration: underline; text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+      .profile-pills {
+        display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 4px;
+      }
+      .profile-pill {
+        display: inline-flex; align-items: center;
+        min-height: 2.5rem; padding: 0 14px;
+        border: 1px solid rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b; border-radius: 999px;
+        font-size: 0.88rem; font-weight: 500; letter-spacing: 0.02em;
+      }
+      .applicant-profile .status-actions { margin: 0; padding: 18px; }
+      .applicant-profile .status-preview {
+        margin: 0 18px; padding: 14px 0;
+      }
+      .profile-note {
+        margin: 0; padding: 0 18px 18px;
+        font-size: 0.82rem; line-height: 1.45;
+        color: var(--silver-faint); text-align: center;
+      }
+      @media (max-width: 480px) {
+        .profile-photo { width: 72px; height: 72px; font-size: 1.7rem; }
+        .profile-name { font-size: 1.65rem; }
+        .profile-rows > div { grid-template-columns: 104px 1fr; }
+      }
+      /* The interview chat's category picker: every category
+         Luiso offers, grouped as on the page, to tap rather
+         than type. */
+      .chat-picker {
+        align-self: stretch;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        border-bottom-left-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 16px;
+      }
+      .chat-picker-group + .chat-picker-group { margin-top: 16px; }
+      .chat-picker-group p {
+        margin: 0 0 9px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: 1.15rem; line-height: 1.15;
+        color: var(--silver);
+      }
+      .chat-picker-options { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chat-picker-option {
+        min-height: 2.5rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--silver-dim);
+        border-radius: 999px;
+        padding: 0 14px;
+        font-size: 0.88rem; font-weight: 300; letter-spacing: 0.03em;
+        cursor: pointer;
+      }
+      .chat-picker-option:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .chat-picker-option[aria-pressed="true"] {
+        border-color: rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b; font-weight: 500;
+      }
+      .chat-picker-option:disabled { cursor: default; opacity: 0.55; }
+      .chat-picker-option[aria-pressed="true"]:disabled { opacity: 0.85; }
+      .chat-picker-option:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 2px;
+      }
+      .chat-picker .chat-action { margin-top: 18px; }
+      .chat-picker .chat-action:disabled { opacity: 0.45; cursor: default; }
+      .chat-picker-label {
+        margin: 0 0 12px; font-size: 0.88rem; line-height: 1.45;
+        color: var(--silver-dim);
+      }
+      .chat-picker-group .chat-picker-label { margin-bottom: 9px; }
+      /* Location search with a real map pin — the same component
+         in the interview (company address, service area, venue),
+         on the review/profile form (address and service area),
+         and as a read-only pin map on the profile. Real places
+         come from OpenStreetMap Nominatim; the map is Leaflet
+         with OpenStreetMap tiles, silvered to sit on Luiso black. */
+      .location-search {
+        align-self: stretch;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        border-bottom-left-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 16px;
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .location-search.in-review {
+        border-radius: 14px;
+        padding: 14px;
+        margin-top: 2px;
+      }
+      .location-search-title {
+        margin: 0;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: 1.2rem; line-height: 1.15; color: var(--silver);
+      }
+      .location-search-label {
+        font-size: 0.82rem; letter-spacing: 0.06em; color: var(--silver-dim);
+      }
+      .location-search-row { display: flex; gap: 8px; }
+      .location-search-input {
+        flex: 1; min-width: 0;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--white);
+        padding: 0 18px;
+        font: inherit; font-size: 1rem; font-weight: 300;
+        outline: none;
+      }
+      .location-search-input::placeholder { color: var(--silver-faint); }
+      .location-search-input:focus { border-color: rgba(215, 219, 224, 0.55); }
+      .location-search-input:disabled { opacity: 0.65; }
+      .location-search-go { flex: none; }
+      .location-search-help, .location-search-status {
+        margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--silver-faint);
+      }
+      .location-search-status { color: var(--silver-dim); }
+      .location-search-status:empty { display: none; }
+      .location-search-status.is-error { color: #eba79f; }
+      .location-search-results {
+        display: flex; flex-direction: column;
+        max-height: 248px; overflow-y: auto;
+        border: 1px solid var(--line); border-radius: 14px;
+        scrollbar-width: thin; scrollbar-color: rgba(215, 219, 224, 0.3) transparent;
+      }
+      .location-search-results[hidden] { display: none; }
+      .location-result {
+        display: block; width: 100%; text-align: left;
+        min-height: 2.75rem; padding: 10px 14px;
+        border: 0; border-bottom: 1px solid var(--line);
+        background: transparent; color: var(--silver);
+        font: inherit; cursor: pointer;
+      }
+      .location-result:last-child { border-bottom: 0; }
+      .location-result:hover, .location-result:focus-visible {
+        background: rgba(255, 255, 255, 0.05); color: var(--white);
+        outline: none;
+      }
+      .location-result strong {
+        display: block; font-weight: 500; font-size: 0.95rem; line-height: 1.4;
+        color: var(--white); overflow-wrap: break-word;
+      }
+      .location-result span {
+        display: block; font-size: 0.85rem; line-height: 1.45;
+        color: var(--silver-dim); overflow-wrap: break-word;
+      }
+      .location-map {
+        position: relative; z-index: 0;
+        height: 220px;
+        border: 1px solid var(--line); border-radius: 14px;
+        overflow: hidden;
+        background: #101012;
+      }
+      .location-map .leaflet-container {
+        height: 100%; width: 100%;
+        background: #101012;
+        font-family: "Jost", system-ui, sans-serif;
+      }
+      /* Silver the tiles toward the Luiso palette while keeping
+         streets and labels readable. */
+      .location-map .leaflet-tile {
+        filter: grayscale(0.55) saturate(0.5) contrast(1.03) brightness(0.94);
+      }
+      .location-map .leaflet-control-attribution {
+        background: rgba(5, 5, 5, 0.74) !important;
+        color: #c9ced5; font-size: 10px; line-height: 1.4;
+        padding: 2px 6px;
+      }
+      .location-map .leaflet-control-attribution a { color: #f4f6f8; }
+      .location-map .leaflet-bar { border: 1px solid var(--line); box-shadow: none; }
+      .location-map .leaflet-bar a {
+        background: #0d0d0f; color: var(--silver);
+        border-bottom-color: var(--line);
+      }
+      .location-map .leaflet-bar a:hover { background: #17181b; color: var(--white); }
+      .location-map-fallback {
+        display: grid; place-items: center; text-align: center;
+        padding: 20px; color: var(--silver-dim);
+        font-size: 0.92rem; line-height: 1.55;
+      }
+      .luiso-pin { background: transparent; border: 0; }
+      .luiso-pin svg {
+        display: block;
+        filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+        animation: luiso-pin-drop 0.35s cubic-bezier(0.22, 0.61, 0.21, 1);
+      }
+      @keyframes luiso-pin-drop {
+        from { transform: translateY(-14px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .location-pin-summary {
+        border-top: 1px solid var(--line); padding-top: 12px;
+      }
+      .location-pin-summary[hidden] { display: none; }
+      .location-pin-summary strong {
+        display: block; font-weight: 500; font-size: 1rem; line-height: 1.45;
+        color: var(--white); overflow-wrap: break-word;
+      }
+      .location-pin-summary span {
+        display: block; margin-top: 2px;
+        font-size: 0.88rem; line-height: 1.5; color: var(--silver-dim);
+        overflow-wrap: break-word;
+      }
+      .location-pin-coords { letter-spacing: 0.04em; color: var(--silver-faint) !important; }
+      .location-search-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .location-search-actions .chat-action { margin-top: 0; flex: 1 1 auto; }
+      .location-search-actions .chat-action:disabled { opacity: 0.45; cursor: default; }
+      .location-current {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .location-current svg { width: 16px; height: 16px; flex: none; }
+      .location-current:disabled, .location-search-go:disabled {
+        opacity: 0.55; cursor: default;
+      }
+      .location-search.is-complete { opacity: 0.92; }
+      .profile-map-wrap { padding: 10px 18px 4px; }
+      .profile-map { height: 240px; }
+      .profile-pin-note {
+        margin: 10px 0 0; font-size: 0.88rem; line-height: 1.55;
+        color: var(--silver-dim);
+      }
+      @media (max-width: 480px) {
+        .location-map { height: 200px; }
+        .profile-map { height: 216px; }
+        .location-search-actions .chat-action,
+        .location-search-actions .location-current { flex: 1 1 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .luiso-pin svg { animation: none; }
+      }
+      /* The application review form: everything the interview
+         collected, editable in place before submitting. The
+         panel widens for it on larger screens; on phones it
+         stays full-width and scrolls with the conversation. */
+      .chat-panel { transition: width 0.25s ease, max-height 0.25s ease; }
+      .chat-panel.review-open {
+        width: min(560px, calc(100vw - 32px));
+        max-height: min(760px, calc(100dvh - 124px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))));
+      }
+      .review-form {
+        align-self: stretch;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        border-bottom-left-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 20px 18px 18px;
+      }
+      .review-form h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500; font-size: 1.55rem; line-height: 1.15;
+        color: var(--white); margin: 0;
+        outline: none;
+      }
+      .review-form .review-intro {
+        margin: 6px 0 0; font-size: 0.92rem; line-height: 1.5;
+        color: var(--silver-dim);
+      }
+      .review-section {
+        margin: 22px 0 4px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: 1.2rem; line-height: 1.15; color: var(--silver);
+      }
+      .review-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      }
+      .review-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .review-field.wide { grid-column: 1 / -1; }
+      .review-field label {
+        font-size: 0.82rem; letter-spacing: 0.06em; color: var(--silver-dim);
+      }
+      .review-field input, .review-field select, .review-field textarea {
+        width: 100%; min-width: 0;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--white);
+        padding: 11px 14px;
+        font: inherit; font-size: 1rem; font-weight: 300; line-height: 1.45;
+        outline: none;
+      }
+      .review-field select { appearance: none; }
+      .review-field select option { background: #101012; color: var(--white); }
+      .review-field textarea { resize: vertical; min-height: 4.5rem; }
+      .review-field input::placeholder, .review-field textarea::placeholder {
+        color: var(--silver-faint);
+      }
+      .review-field input:focus, .review-field select:focus,
+      .review-field textarea:focus {
+        border-color: rgba(215, 219, 224, 0.55);
+      }
+      .review-field input[aria-invalid="true"],
+      .review-field select[aria-invalid="true"],
+      .review-field textarea[aria-invalid="true"] {
+        border-color: rgba(232, 120, 110, 0.75);
+      }
+      .review-field input:disabled, .review-field select:disabled,
+      .review-field textarea:disabled { opacity: 0.65; }
+      .review-help { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--silver-faint); }
+      /* Multi-value answers on the review form — categories,
+         locations, licenses, days — show as a visible list of
+         pills or rows that can be removed from and added to. */
+      .review-field-label {
+        font-size: 0.82rem; letter-spacing: 0.06em; color: var(--silver-dim);
+      }
+      .review-field[aria-invalid="true"] {
+        outline: 1px solid rgba(232, 120, 110, 0.75); outline-offset: 6px;
+        border-radius: 12px;
+      }
+      .review-pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+      .review-pill {
+        display: inline-flex; align-items: center; gap: 7px;
+        min-height: 2.5rem; padding: 0 8px 0 14px;
+        border: 1px solid rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b; border-radius: 999px;
+        font-size: 0.88rem; font-weight: 500; letter-spacing: 0.02em;
+      }
+      .review-pill button {
+        flex: none; width: 1.65rem; height: 1.65rem;
+        border: 0; border-radius: 50%; background: rgba(10, 10, 11, 0.12);
+        color: #0a0a0b; font: inherit; font-size: 1rem; line-height: 1;
+        cursor: pointer; display: grid; place-items: center;
+      }
+      .review-pill button:hover { background: rgba(10, 10, 11, 0.24); }
+      .review-toggle-pill {
+        min-height: 2.5rem; padding: 0 14px;
+        border: 1px solid var(--line); background: transparent;
+        color: var(--silver-dim); border-radius: 999px;
+        font: inherit; font-size: 0.88rem; font-weight: 300; letter-spacing: 0.03em;
+        cursor: pointer;
+      }
+      .review-toggle-pill:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .review-toggle-pill[aria-pressed="true"] {
+        border-color: rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b; font-weight: 500;
+      }
+      .review-toggle-pill:disabled, .review-pill button:disabled,
+      .review-add-button:disabled { opacity: 0.55; cursor: default; }
+      .review-toggle-pill:focus-visible, .review-pill button:focus-visible,
+      .review-add-button:focus-visible, .review-remove:focus-visible {
+        outline: 2px solid var(--silver); outline-offset: 2px;
+      }
+      .review-empty { margin: 0; font-size: 0.9rem; color: var(--silver-faint); }
+      .review-add-button {
+        align-self: flex-start; min-height: 2.5rem; padding: 0 16px;
+        border: 1px solid var(--line); background: transparent;
+        color: var(--silver); border-radius: 999px;
+        font: inherit; font-size: 0.88rem; font-weight: 300; letter-spacing: 0.03em;
+        cursor: pointer;
+      }
+      .review-add-button:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .review-category-panel {
+        border-top: 1px solid var(--line); padding-top: 14px;
+        display: flex; flex-direction: column; gap: 14px;
+      }
+      .review-category-panel[hidden] { display: none; }
+      .review-category-group-name {
+        margin: 0 0 8px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: 1.1rem; line-height: 1.15; color: var(--silver);
+      }
+      .review-list { display: flex; flex-direction: column; gap: 8px; }
+      .review-list-row { display: flex; align-items: center; gap: 8px; }
+      .review-list-row input { flex: 1; }
+      .review-remove {
+        flex: none; width: 2.5rem; height: 2.5rem;
+        border: 1px solid var(--line); border-radius: 50%;
+        background: transparent; color: var(--silver-dim);
+        font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer;
+      }
+      .review-remove:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .review-remove:disabled { opacity: 0.55; cursor: default; }
+      .review-add-row { display: flex; align-items: center; gap: 8px; }
+      .review-add-row input { flex: 1; }
+      .review-add-row .review-add-button { align-self: center; flex: none; }
+      .review-photo {
+        grid-column: 1 / -1;
+        display: flex; align-items: center; gap: 16px;
+      }
+      .review-photo-preview {
+        flex: none; width: 72px; height: 72px; border-radius: 50%;
+        border: 1px solid rgba(215, 219, 224, 0.4);
+        display: grid; place-items: center; overflow: hidden;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.5rem; color: var(--silver);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .review-photo-preview img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+      }
+      .review-photo .review-field { flex: 1; }
+      .review-field input[type="file"] { padding: 9px 12px; font-size: 0.82rem; }
+      .review-final {
+        margin: 24px 0 10px; font-size: 0.98rem; line-height: 1.55;
+        color: var(--silver);
+      }
+      .review-error {
+        margin: 14px 0 0; font-size: 0.9rem; line-height: 1.5;
+        color: #eba79f;
+      }
+      .review-error[hidden] { display: none; }
+      .review-submit { width: 100%; margin-top: 18px; }
+      .review-submit:disabled { opacity: 0.55; cursor: default; }
+      .review-waitlist-note {
+        margin: 12px 0 0; text-align: center;
+        font-size: 0.82rem; color: var(--silver-faint);
+      }
+      @media (max-width: 480px) {
+        .review-grid { grid-template-columns: 1fr; }
+        .review-grid .review-field.half { grid-column: auto; }
+        .review-photo { align-items: flex-start; }
+      }
+      .chat-chips {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        padding: 4px 18px 14px;
+      }
+      .chat-chips[hidden] { display: none; }
+      .chat-chip {
+        min-height: 2.5rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--silver);
+        border-radius: 999px;
+        padding: 0 16px;
+        font-size: 0.88rem; font-weight: 300; letter-spacing: 0.03em;
+        cursor: pointer;
+      }
+      .chat-chip:hover { border-color: rgba(215, 219, 224, 0.55); color: var(--white); }
+      .chat-form {
+        display: flex; gap: 8px;
+        padding: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .chat-form input {
+        flex: 1; min-width: 0;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--white);
+        padding: 0 18px;
+        font-size: 1rem; font-weight: 300;
+        outline: none;
+      }
+      .chat-form input::placeholder { color: var(--silver-faint); }
+      .chat-form input:focus { border-color: rgba(215, 219, 224, 0.55); }
+      .chat-send {
+        flex: none;
+        width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
+        border: 1px solid rgba(215, 219, 224, 0.6);
+        background: linear-gradient(180deg, #eceff3, #b9c0c9);
+        color: #0a0a0b;
+        border-radius: 50%;
+        display: grid; place-items: center;
+        cursor: pointer;
+      }
+      .chat-send svg { width: 18px; height: 18px; }
+      .chat-send:active { transform: translateY(1px); }
+      @media (max-width: 720px) {
+        .chat-open { right: 16px; }
+        /* The panel is a <section>, so the page-section padding
+           (84px top) would otherwise eat into it and can push the
+           quick questions and input out of a short phone screen. */
+        .chat-panel { right: 16px; padding: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .chat-panel { animation: none; transition: none; }
+      }
+
+      @media (max-width: 720px) {
+        .hero { padding-top: 40px; }
+        .waitlist form { flex-direction: column; }
+        .waitlist button { width: 100%; }
+        .slider { padding: 0 16px; }
+        .slider-frame { aspect-ratio: 4 / 3; border-radius: 14px; }
+        .slider-arrow { width: 2.5rem; height: 2.5rem; min-height: 2.5rem; }
+        .slider-prev { left: 10px; }
+        .slider-next { right: 10px; }
+        .steps { grid-template-columns: 1fr; gap: 44px; }
+        section { padding-top: 64px; }
+        .guide-inner { padding: 30px 24px 36px; }
+        .guide section { padding-top: 24px; }
+        .guide-bookings { gap: 4px 20px; font-size: 0.96rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .slider-track { transition: none; }
+        .view-thumb, .view-segment { transition: none; }
+        .logo-rule, .logo-rule::after { animation: none; }
+        .chat-open::before, .chat-open::after { animation: none; }
+      }

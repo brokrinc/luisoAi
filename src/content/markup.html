@@ -1,0 +1,632 @@
+<header class="hero">
+      <div class="logo-stage" id="logo-stage" role="img" aria-label="Luiso logo — a silver apple whose tree branches and roots form a world map, with “Luiso” written in the leaf">
+        <img id="logo-base" src="/media/asset-01.png" alt="" aria-hidden="true" />
+        <canvas class="logo-color" id="logo-color" width="800" height="800" aria-hidden="true"></canvas>
+        <canvas class="logo-electric" id="logo-electric" width="400" height="400" aria-hidden="true"></canvas>
+        <img class="logo-glow" id="logo-glow" src="/media/asset-01.png" alt="" aria-hidden="true" />
+        <div class="logo-light" id="logo-light" aria-hidden="true"></div>
+      </div>
+      <h1>AI-powered curated concierge</h1>
+      <div class="taglines">
+        <p data-host-text="Offer your stays, yachts, cars and services" data-help-text="Pick up gigs in your area and category">Book anything, experience everything</p>
+        <p data-host-text="Travelers ask — Luiso alerts you" data-help-text="Get alerted, claim the gig, get paid">One request, we make it happen</p>
+        <p class="dim">Miami &amp; beyond</p>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+
+      <div class="waitlist" id="waitlist">
+        <label for="waitlist-email">Be first to know when we&rsquo;re live</label>
+        <form id="waitlist-form" novalidate>
+          <input id="waitlist-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required />
+          <button type="submit">Join the waitlist</button>
+        </form>
+        <p class="note" id="waitlist-note" role="status"></p>
+        <button class="guide-open" id="guide-open" type="button" aria-haspopup="dialog">Read the Guide</button>
+      </div>
+
+      <!-- Traveling / Hosting / Helping slide selector: Traveling
+           is this page as it is; Hosting and Helping switch the
+           copy, examples and Apply button to that path. -->
+      <div class="view-switch" id="view-switch">
+        <div class="view-segments" role="radiogroup" aria-label="Traveling, Hosting or Helping">
+          <span class="view-thumb" id="view-thumb" aria-hidden="true"></span>
+          <button class="view-segment" type="button" role="radio" data-view="traveling" aria-checked="true">Traveling</button>
+          <button class="view-segment" type="button" role="radio" data-view="hosting" aria-checked="false" tabindex="-1">Hosting</button>
+          <button class="view-segment" type="button" role="radio" data-view="helping" aria-checked="false" tabindex="-1">Helping</button>
+        </div>
+        <button class="view-next" id="view-next" type="button" aria-label="Next: Hosting">Next
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+      <button class="view-apply" id="view-apply" type="button" data-apply-role="host" aria-label="Apply as a host" aria-haspopup="dialog" aria-controls="chat-panel" hidden>Apply as a host</button>
+    </header>
+
+    <dialog class="guide" id="guide" aria-labelledby="guide-heading">
+      <div class="guide-inner">
+        <div class="guide-head">
+          <div>
+            <h2 id="guide-heading">The Luiso Guide</h2>
+            <p>A short read for Guests — what Luiso is, and how it works.</p>
+          </div>
+          <button class="guide-close" id="guide-close" type="button" aria-label="Close the guide">&times;</button>
+        </div>
+
+        <section aria-labelledby="guide-what">
+          <h3 id="guide-what">What Luiso is</h3>
+          <p>Luiso is an AI-powered curated concierge. Plan your travels, book your stay, your car, your yacht, ask for housekeeping, a reservation, a chef, a chauffeur on call — and an available Helper picks up the request.</p>
+          <p>Book anything, experience everything. Miami &amp; beyond.</p>
+        </section>
+
+        <section aria-labelledby="guide-how">
+          <h3 id="guide-how">How it works</h3>
+          <ol class="guide-steps">
+            <li><span class="n">1</span><span><strong>Ask in one conversation.</strong> Say what you need — a stay, a table, a captain for the day — all in one place.</span></li>
+            <li><span class="n">2</span><span><strong>The brain matches the right Helper.</strong> Luiso works out who is best placed to handle your request.</span></li>
+            <li><span class="n">3</span><span><strong>An available Helper picks it up.</strong> Your request is taken on and arranged for you.</span></li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="guide-book">
+          <h3 id="guide-book">What you can book</h3>
+          <p>Stays, cars and yachts — plus thirty-two services:</p>
+          <ul class="guide-bookings">
+            <li>Captains</li>
+            <li>Stews &amp; Crew</li>
+            <li>Yacht Brokerage</li>
+            <li>Housekeeping</li>
+            <li>Private Chefs</li>
+            <li>Provisioning</li>
+            <li>Stay Management</li>
+            <li>Nanny &amp; Childcare</li>
+            <li>Pet Care</li>
+            <li>Gyms</li>
+            <li>Massage</li>
+            <li>Yoga Instructor</li>
+            <li>Personal Trainer</li>
+            <li>IV Therapy</li>
+            <li>Beauty &amp; Grooming</li>
+            <li>Events</li>
+            <li>DJs</li>
+            <li>VIP Hosts</li>
+            <li>Reservations</li>
+            <li>Access</li>
+            <li>Security</li>
+            <li>Private Aviation</li>
+            <li>Transportation</li>
+            <li>Chauffeur &middot; on call</li>
+            <li>Photography</li>
+            <li>Videography</li>
+            <li>Real Estate</li>
+            <li>Last Minute Deals</li>
+            <li>Late Night Assistance</li>
+            <li>Concierge</li>
+            <li>Personal Shopping</li>
+            <li>Gifts &amp; Flowers</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="guide-waitlist">
+          <h3 id="guide-waitlist">After you join the waitlist</h3>
+          <p>You&rsquo;ll be first to know when Luiso is live. Follow <strong>@luiso.ai</strong> to know the moment we open — then one request is all it takes.</p>
+        </section>
+
+        <p class="closing">One conversation, everything arranged.</p>
+      </div>
+    </dialog>
+
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="What Luiso can arrange">
+      <div class="slider-frame" id="slider-frame">
+        <div class="slider-track" id="slider-track">
+          <figure class="slide" aria-roledescription="slide" aria-label="1 of 7: Stay">
+            <img src="/media/asset-02.jpg" alt="A luxury modern villa with a pool at dusk" />
+            <figcaption class="slide-caption">
+              <span class="slide-label">Stay</span>
+              <span class="slide-line" data-host-text="List your stay for guests" data-help-text="Care for guests’ stays">Book your stay</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="2 of 7: Yacht">
+            <img src="/media/asset-03.jpg" alt="A Pershing GTX80 yacht at speed on deep blue sea, leaving a white wake" loading="lazy" />
+            <figcaption class="slide-caption">
+              <span class="slide-label">Yacht</span>
+              <span class="slide-line" data-host-text="Charter out your yacht" data-help-text="Work on board">Charter a yacht</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="3 of 7: Car">
+            <img src="/media/asset-04.jpg" alt="A white McLaren by the waterfront at night" loading="lazy" />
+            <figcaption class="slide-caption">
+              <span class="slide-label">Car</span>
+              <span class="slide-line" data-host-text="Rent out your car" data-help-text="Drive as a chauffeur">Your car, on call</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="4 of 7: Reserve">
+            <img src="/media/asset-05.webp" alt="A VIP table with a curved leather banquette, an ice bucket with champagne bottles and glasses under purple and blue club lighting" loading="lazy" />
+            <figcaption class="slide-caption">
+              <span class="slide-label">Reserve</span>
+              <span class="slide-line" data-host-text="Fill your venue’s tables" data-help-text="Host the night out">Your dining, your night out</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="5 of 7: Chef">
+            <img src="/media/asset-06.png" alt="A private chef plating dishes in a luxury kitchen" loading="lazy" />
+            <figcaption class="slide-caption">
+              <span class="slide-label">Chef</span>
+              <span class="slide-line" data-host-text="Offer private chef services" data-help-text="Cook for guests">A chef at your table</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="6 of 7: Anything">
+            <img src="/media/asset-07.webp" alt="A bodyguard in a black suit with an earpiece beside a black SUV on a private airport tarmac, travellers walking toward the open airstairs of a white private jet" loading="lazy" />
+            <figcaption class="slide-caption">
+              <span class="slide-label">Anything</span>
+              <span class="slide-line" data-host-text="Whatever you offer, guests can book it" data-help-text="Any gig, one conversation">Just ask &mdash; one conversation, everything arranged</span>
+            </figcaption>
+          </figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="7 of 7: Wellness">
+            <img src="/media/asset-08.jpg" alt="A woman receiving a relaxing back massage in a luxury spa" loading="lazy" style="object-position: 62% center" />
+            <figcaption class="slide-caption">
+              <span class="slide-label">Wellness</span>
+              <span class="slide-line" data-host-text="Offer wellness services" data-help-text="Massage, yoga &amp; training gigs">Relax, recover, recharge</span>
+            </figcaption>
+          </figure>
+        </div>
+        <button class="slider-arrow slider-prev" id="slider-prev" type="button" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button class="slider-arrow slider-next" id="slider-next" type="button" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+      <div class="slider-meta">
+        <span class="slider-count" id="slider-count" aria-hidden="true">01 / 07</span>
+        <div class="slider-dots" id="slider-dots" role="group" aria-label="Choose a photo"></div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <section aria-labelledby="services-heading">
+        <div class="section-head">
+          <h2 id="services-heading" data-host-text="Everything you offer, arranged" data-help-text="Every gig, in one place">Everything, arranged</h2>
+          <div class="logo-rule" aria-hidden="true"></div>
+          <p class="services-intro"><span data-host-text="Your stays, yachts, cars, tables, experiences and more" data-help-text="Housekeeping, chefs, crew, driving and more">Stays, yachts, cars, tables, experiences and more</span><span data-host-text="Many services, one conversation." data-help-text="Many gigs, one conversation.">Many services, one conversation.</span></p>
+        </div>
+        <div class="service-groups">
+          <div class="service-group">
+            <h3>On the water</h3>
+            <ul class="services">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2" /><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" /></svg>Captains</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16a8 8 0 0 1 16 0" /><path d="M4 16h16" /><path d="M3 19.5h18" /><circle cx="12" cy="5.8" r="1.3" /></svg>Stews &amp; Crew</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15l2.2-4h5.6L18 15" /><path d="M11 11v4" /><path d="M3 15h18l-3 4.5H6.5z" /></svg>Yacht Brokerage</li>
+            </ul>
+          </div>
+          <div class="service-group">
+            <h3>At your stay</h3>
+            <ul class="services">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12l7-6 7 6" /><path d="M5 10v10h10V10" /><path d="M18.5 2.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" /></svg>Housekeeping</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 14a3.8 3.8 0 1 1 1.2-7.4 4.8 4.8 0 0 1 8.6 0A3.8 3.8 0 1 1 17.5 14v4.5h-11z" /><path d="M6.5 15.8h11" /></svg>Private Chefs</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 10a4.5 4.5 0 0 1 8 0" /><path d="M3.5 10h17" /><path d="M5 10l1.8 9h10.4L19 10" /><path d="M9.5 13v3.5M14.5 13v3.5" /></svg>Provisioning</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7" /><path d="M6 9.5V20h12V9.5" /><circle cx="10.8" cy="13.2" r="2.1" /><path d="M12.3 14.7L15.5 17.9M14.2 16.6l1.5-1.5" /></svg>Stay Management</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6.5" cy="5.5" r="2.3" /><circle cx="17.5" cy="5.5" r="2.3" /><circle cx="12" cy="10" r="4.8" /><ellipse cx="12" cy="11.9" rx="2" ry="1.4" /><path d="M12 10.9v.7M10 9.1h.01M14 9.1h.01" /><path d="M7.6 15.4c-1.7 1-2.7 2.6-2.7 4.6h14.2c0-2-1-3.6-2.7-4.6" /></svg>Nanny &amp; Childcare</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="15.8" rx="4.6" ry="3.6" /><ellipse cx="4.9" cy="11" rx="1.7" ry="2.3" /><ellipse cx="8.9" cy="7.3" rx="1.8" ry="2.5" /><ellipse cx="15.1" cy="7.3" rx="1.8" ry="2.5" /><ellipse cx="19.1" cy="11" rx="1.7" ry="2.3" /></svg>Pet Care</li>
+            </ul>
+          </div>
+          <div class="service-group">
+            <h3>Wellness</h3>
+            <ul class="services">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12h8" /><rect x="5" y="7" width="3" height="10" rx="1" /><rect x="16" y="7" width="3" height="10" rx="1" /><path d="M3.2 9.5v5M20.8 9.5v5" /></svg>Gyms</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4c1.9 2.3 2.8 4.8 2.8 7.3 0 2.7-1 4.7-2.8 5.9-1.8-1.2-2.8-3.2-2.8-5.9C9.2 8.8 10.1 6.3 12 4z" /><path d="M5.2 8.6c2.7.5 4.8 1.9 6.2 4.1.9 1.4 1.2 3 1 4.5-2-.2-3.9-1.1-5.3-2.7C5.6 12.8 4.9 10.8 5.2 8.6z" /><path d="M18.8 8.6c-2.7.5-4.8 1.9-6.2 4.1-.9 1.4-1.2 3-1 4.5 2-.2 3.9-1.1 5.3-2.7 1.5-1.7 2.2-3.7 1.9-5.9z" /><path d="M3.8 16.8c2.3 2 5 3 8.2 3s5.9-1 8.2-3" /></svg>Massage</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4.8" r="2.3" /><path d="M12 7.4v5.1" /><path d="M12 9.4L6.2 16.2M12 9.4l5.8 6.8" /><path d="M6.2 16.2c1.9 1.6 3.9 2.4 5.8 2.4s3.9-.8 5.8-2.4" /><path d="M3.8 20.2c2.7-1.1 5.4-1.7 8.2-1.7s5.5.6 8.2 1.7" /></svg>Yoga Instructor</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9.5" cy="14.5" r="5" /><path d="M13.2 10.9L20 8.4v4h-5.6" /><circle cx="9.5" cy="14.5" r="1.6" /></svg>Personal Trainer</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 3.5h5M12 3.5V6" /><rect x="8" y="6" width="8" height="12" rx="2" /><path d="M8 12c1.3-1 2.7-1 4 0s2.7 1 4 0" /><path d="M12 18v1.6c0 1.4 1 1.9 2.4 1.9" /></svg>IV Therapy</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M20 4L8.1 15.9" /><path d="M14.5 14.5L20 20" /><path d="M8.1 8.1L12 12" /></svg>Beauty &amp; Grooming</li>
+            </ul>
+          </div>
+          <div class="service-group">
+            <h3>Night &amp; events</h3>
+            <ul class="services">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3.5v4M16 3.5v4" /><path d="M12 12.4l.76 2.14 2.28.07-1.8 1.39.64 2.19L12 16.9l-1.88 1.29.64-2.19-1.8-1.39 2.28-.07z" /></svg>Events</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 16v-3a7.5 7.5 0 0 1 15 0v3" /><rect x="3.5" y="14" width="3.5" height="6" rx="1.7" /><rect x="17" y="14" width="3.5" height="6" rx="1.7" /></svg>DJs</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2.05 5.65 6.05.22-4.8 3.73 1.69 5.78L12 15.5l-4.99 3.38L8.7 13.1 3.9 9.37l6.05-.22z" /></svg>VIP Hosts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 4.5h5" /><path d="M12 4.5v3.5" /><path d="M5 17a7 7 0 0 1 14 0" /><path d="M5 17h14" /><path d="M3 20.5h18" /></svg>Reservations</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="12" r="4" /><path d="M11 12h9.5M17 12v3.5M20.5 12v2.5" /></svg>Access</li>
+            </ul>
+          </div>
+          <div class="service-group">
+            <h3>Travel</h3>
+            <ul class="services">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c1.2 2 1.8 4.5 1.8 7l6.2 4v2.5l-6.2-1.8v3.8l2.2 1.7v2l-4-1.2-4 1.2v-2l2.2-1.7v-3.8L4 16.5V14l6.2-4c0-2.5.6-5 1.8-7z" /></svg>Private Aviation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 13l1.4-4.2A2 2 0 0 1 9.3 7.4h5.4a2 2 0 0 1 1.9 1.4L18 13" /><path d="M8 10.5h8" /><path d="M4.5 13h15v3.2h-2M4.5 16.2V13M9.5 16.2h5" /><circle cx="7.8" cy="16.4" r="1.7" /><circle cx="16.2" cy="16.4" r="1.7" /><path d="M3.5 21.5c4.5-2 8 1 12.5-.8" stroke-dasharray="2.5 2.5" /><circle cx="19" cy="19.9" r="1" /></svg>Transportation</li>
+            <li class="oncall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.6" /><path d="M9.8 10.8L4 9.3M14.2 10.8L20 9.3M12 14.6v5.9" /></svg>Chauffeur &middot; on call</li>
+            </ul>
+          </div>
+          <div class="service-group">
+            <h3>Capture &amp; property</h3>
+            <ul class="services">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 7.5L10 5h4l1.5 2.5" /><rect x="3.5" y="7.5" width="17" height="12" rx="2" /><circle cx="12" cy="13.5" r="3.5" /></svg>Photography</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="12" height="9" rx="2" /><path d="M15 11.5l5.5-3v8L15 13.5" /></svg>Videography</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="3.5" width="12" height="17" /><path d="M9.5 8h2M13.5 8h2M9.5 12h2M13.5 12h2" /><path d="M10.5 20.5v-3h3v3" /></svg>Real Estate</li>
+            </ul>
+          </div>
+          <div class="service-group">
+            <h3>Anytime</h3>
+            <ul class="services">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3.5 2" /></svg>Last Minute Deals</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" /></svg>Late Night Assistance</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.3 15.3L21 21" /></svg>Concierge</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.1 12.5H6.1z" /><path d="M9 10.5V6.5a3 3 0 0 1 6 0v4" /></svg>Personal Shopping</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="4" /><path d="M6 14v7h12v-7" /><path d="M12 10v11" /><path d="M12 10c-4 0-5-1.5-5-3 0-1.7 1.2-2.5 2.5-2C11 5.5 12 8 12 10z" /><path d="M12 10c4 0 5-1.5 5-3 0-1.7-1.2-2.5-2.5-2C13 5.5 12 8 12 10z" /></svg>Gifts &amp; Flowers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 2.5v6c0 4.5-3 7.6-7 9.5-4-1.9-7-5-7-9.5v-6z" /><path d="M9 11.8l2.1 2.1 4-4.2" /></svg>Security</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="paths-heading">
+        <div class="section-head">
+          <h2 id="paths-heading" data-host-text="Hosting" data-help-text="Helping">Traveling &middot; Hosting &middot; Helping</h2>
+          <div class="logo-rule" aria-hidden="true"></div>
+          <p data-host-text="Provide and manage services and stays for Guests — apply in one conversation." data-help-text="Pick up gigs in your area and category — apply in one conversation.">Three ways into Luiso.</p>
+        </div>
+        <ul class="paths">
+          <li data-path="traveling">
+            <h3>Traveling</h3>
+            <p>Traveler or local, book stays, cars and yachts and request services — one conversation, everything arranged.</p>
+            <p class="path-examples-label">Book and request, for example:</p>
+            <ul class="path-examples">
+              <li>Stays, cars and yachts &mdash; plus private aviation and a chauffeur on call.</li>
+              <li>Housekeeping, a private chef and provisioning at your stay.</li>
+              <li>Reservations and access for dining, events and your night out.</li>
+              <li>Massage, IV therapy, beauty &amp; grooming, photography and more.</li>
+            </ul>
+          </li>
+          <li data-path="hosting">
+            <h3>Hosting</h3>
+            <p>A person or business providing and managing services and stays for Guests.</p>
+            <p class="path-examples-label">Apply to offer, for example:</p>
+            <ul class="path-examples">
+              <li>Your stay for guests to book, with stay management if you need it.</li>
+              <li>Your yacht for charter, with captains, stews &amp; crew.</li>
+              <li>Your venue for reservations, VIP hosting, events and DJs.</li>
+              <li>Your services &mdash; private chefs, wellness, transportation, real estate and more.</li>
+            </ul>
+            <button class="path-apply" type="button" data-apply-role="host" aria-label="Apply as a host" aria-haspopup="dialog" aria-controls="chat-panel">Apply</button>
+          </li>
+          <li data-path="helping">
+            <h3>Helping</h3>
+            <p>Pick up gigs in your area and category, and get paid.</p>
+            <p class="path-examples-label">Pick up gigs like:</p>
+            <ul class="path-examples">
+              <li>Housekeeping, provisioning and support at a guest&rsquo;s stay.</li>
+              <li>Nanny &amp; childcare, pet care and personal shopping.</li>
+              <li>Chauffeur, transportation and late-night assistance.</li>
+              <li>Captains, stews &amp; crew, private chefs, massage and other gigs in your category.</li>
+            </ul>
+            <button class="path-apply" type="button" data-apply-role="helper" aria-label="Apply as a helper" aria-haspopup="dialog" aria-controls="chat-panel">Apply</button>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="booking-heading">
+        <div class="section-head">
+          <h2 id="booking-heading">How it works</h2>
+          <div class="logo-rule" aria-hidden="true"></div>
+        </div>
+        <ol class="steps booking-steps">
+          <li class="step">
+            <div class="num" aria-hidden="true">1</div>
+            <h3 data-host-text="Apply in one conversation" data-help-text="Apply in one conversation">Ask in one conversation</h3>
+            <p data-host-text="Tell Luiso what you offer — the interview matches you to the right requests." data-help-text="Tell Luiso your category and area — the interview matches you to the right gigs.">A stay, a car, a yacht, a chef, a table, anything.</p>
+          </li>
+          <li class="step">
+            <div class="num" aria-hidden="true">2</div>
+            <h3 data-host-text="Get alerted for your category" data-help-text="Get alerted for gigs">Luiso finds the best available matches</h3>
+            <p data-host-text="When a traveler requests what you offer, Luiso alerts you — never unrelated requests." data-help-text="When a gig in your category comes up, Luiso alerts you — never unrelated gigs.">From our trusted providers.</p>
+          </li>
+          <li class="step">
+            <div class="num" aria-hidden="true">3</div>
+            <h3 data-host-text="Confirm the booking" data-help-text="Pick it up &amp; get paid">Ready to checkout</h3>
+            <p data-host-text="Share your options and prices, ready for the guest to book and pay." data-help-text="Claim the gig, chat with the guest inside Luiso, and get paid for the work.">Shared with you with all the details: price, what&rsquo;s included, dates, and who&rsquo;s providing it &mdash; so you pick one and book straight from there.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="inside-section" aria-labelledby="inside-heading">
+        <div class="section-head">
+          <h2 id="inside-heading">Inside Luiso</h2>
+          <div class="logo-rule" aria-hidden="true"></div>
+          <p>Tap each page to see what lives inside.</p>
+        </div>
+        <div class="inside-app">
+          <button class="inside-ask" id="inside-ask" type="button" aria-haspopup="dialog" aria-controls="chat-panel">
+            <img src="/media/asset-01.png" alt="" aria-hidden="true" />
+            <span class="inside-ask-text">Ask Luiso&hellip;</span>
+            <span class="inside-ask-send" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="M5 12l7-7 7 7" /></svg>
+            </span>
+          </button>
+
+          <div class="inside-menu" role="tablist" aria-label="Pages inside Luiso">
+            <button class="inside-tab" id="inside-tab-home" type="button" role="tab" aria-selected="true" aria-controls="inside-panel-home">
+              <img src="/media/asset-01.png" alt="" aria-hidden="true" />
+              <span>Home</span>
+            </button>
+            <button class="inside-tab" id="inside-tab-inbox" type="button" role="tab" aria-selected="false" aria-controls="inside-panel-inbox" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+              <span>Inbox</span>
+            </button>
+            <button class="inside-tab" id="inside-tab-requests" type="button" role="tab" aria-selected="false" aria-controls="inside-panel-requests" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /><path d="M10 12h5M10 16h5" /></svg>
+              <span>Requests</span>
+            </button>
+            <button class="inside-tab" id="inside-tab-bookings" type="button" role="tab" aria-selected="false" aria-controls="inside-panel-bookings" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="m8.5 12.5 2.5 2.5 5-5.5" /></svg>
+              <span>Bookings</span>
+            </button>
+            <button class="inside-tab" id="inside-tab-profile" type="button" role="tab" aria-selected="false" aria-controls="inside-panel-profile" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1.2-3.2 3.8-5 7-5s5.8 1.8 7 5" /></svg>
+              <span>Profile</span>
+            </button>
+          </div>
+
+          <div class="inside-panel" id="inside-panel-home" role="tabpanel" aria-labelledby="inside-tab-home" tabindex="0">
+            <h3>Home</h3>
+            <p class="inside-lead">&ldquo;Ask Luiso&rdquo; &mdash; the AI chat is the main screen.</p>
+            <ul class="inside-lines">
+              <li>One conversation, everything arranged.</li>
+              <li>A dashboard strip on top shows your live trips, requests and bookings.</li>
+            </ul>
+            <button class="inside-join" type="button">Join waitlist</button>
+          </div>
+
+          <div class="inside-panel" id="inside-panel-inbox" role="tabpanel" aria-labelledby="inside-tab-inbox" tabindex="0" hidden>
+            <h3>Inbox</h3>
+            <p class="inside-lead">All your messages in one place.</p>
+            <ul class="inside-lines">
+              <li>Your chats with Luiso.</li>
+              <li>Your chats with providers.</li>
+              <li>Your chats with helpers.</li>
+            </ul>
+            <button class="inside-join" type="button">Join waitlist</button>
+          </div>
+
+          <div class="inside-panel" id="inside-panel-requests" role="tabpanel" aria-labelledby="inside-tab-requests" tabindex="0" hidden>
+            <h3>Requests</h3>
+            <p class="inside-lead">Your requests, and the options providers sent back &mdash; ready to book.</p>
+            <ul class="inside-lines">
+              <li>With the price.</li>
+              <li>What&rsquo;s included.</li>
+              <li>The dates.</li>
+              <li>And who&rsquo;s providing it.</li>
+            </ul>
+            <button class="inside-join" type="button">Join waitlist</button>
+          </div>
+
+          <div class="inside-panel" id="inside-panel-bookings" role="tabpanel" aria-labelledby="inside-tab-bookings" tabindex="0" hidden>
+            <h3>Bookings</h3>
+            <p class="inside-lead">Everything you&rsquo;ve booked, with all the details.</p>
+            <ul class="inside-lines">
+              <li>Bookings need a profile photo.</li>
+              <li>The listing, with its photos, shows on the booking.</li>
+            </ul>
+            <button class="inside-join" type="button">Join waitlist</button>
+          </div>
+
+          <div class="inside-panel" id="inside-panel-profile" role="tabpanel" aria-labelledby="inside-tab-profile" tabindex="0" hidden>
+            <h3>Profile</h3>
+            <p class="inside-lead">Everything in Luiso.</p>
+            <ul class="inside-lines">
+              <li>Payments &mdash; Stripe payouts and cards.</li>
+              <li>Your earnings dashboard.</li>
+              <li>Referrals and commissions.</li>
+              <li>Settings, and Terms.</li>
+              <li>Switch between Helping, Supplying and Traveling &mdash; only the modes you are approved for.</li>
+            </ul>
+            <button class="inside-join" type="button">Join waitlist</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust" aria-labelledby="trust-heading">
+        <div class="trust-inner">
+          <h2 id="trust-heading">People we know, not strangers</h2>
+          <div class="logo-rule" aria-hidden="true"></div>
+          <ul class="trust-lines">
+            <li>Most of our providers and helpers are personally known to Luis &mdash; some for over 10 years.</li>
+            <li>Every new one is verified and approved before joining our network.</li>
+            <li>When you ask for something, Luiso always offers what our providers recommend first &mdash; then searches everywhere else for the rest.</li>
+            <li>Beyond online resources, most of what we offer was built in real life &mdash; working with the best of each industry, to bring you the best service and the best options.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="treasure-heading">
+        <div class="section-head">
+          <h2 id="treasure-heading">Treasure</h2>
+          <div class="logo-rule" aria-hidden="true"></div>
+          <p>Someone&rsquo;s trash is another&rsquo;s treasure. Members offer what they won&rsquo;t use, so another member can take it.</p>
+        </div>
+        <ul class="treasure-cards">
+          <li class="treasure-card">
+            <span class="tag tag-green">Example treasure</span>
+            <h3>Two tickets to the show</h3>
+            <p>Plans changed and the seats would go empty. A member offers them, and another member takes the night.</p>
+          </li>
+          <li class="treasure-card">
+            <span class="tag tag-blue">Example treasure</span>
+            <h3>A table for two</h3>
+            <p>A reservation that can&rsquo;t be kept doesn&rsquo;t have to be lost — it passes to a member who can use it.</p>
+          </li>
+          <li class="treasure-card">
+            <span class="tag tag-gold">Example treasure</span>
+            <h3>A place on board</h3>
+            <p>Guest spots on a day out on the water, offered to a member instead of going to waste.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="how-heading">
+        <div class="section-head">
+          <h2 id="how-heading">How it works</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3 data-host-text="Offer" data-help-text="Apply">Plan</h3>
+            <p data-host-text="List what you provide." data-help-text="Tell Luiso what you do.">Plan your travels, book your stay.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3 data-host-text="Get alerted" data-help-text="Get alerted">Ask</h3>
+            <p data-host-text="Traveler requests in your category reach you." data-help-text="Gigs in your area and category reach you.">Ask for housekeeping, a reservation, a chef, a chauffeur on call.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3 data-host-text="Host" data-help-text="Help">Relax</h3>
+            <p data-host-text="Guests book — you deliver." data-help-text="Pick up the gig and get paid.">An available Helper picks up the request.</p>
+          </div>
+        </div>
+        <p class="closing">One conversation, everything arranged.</p>
+      </section>
+    </main>
+
+    <section class="eden" aria-labelledby="eden-heading">
+      <div class="rule" aria-hidden="true"></div>
+      <h2 id="eden-heading">Our Little Piece of Eden</h2>
+      <div class="logo-rule" aria-hidden="true"></div>
+      <p>Eden is not by request. Only the chosen enter.</p>
+      <button class="eden-open" id="eden-open" type="button" aria-haspopup="dialog">Enter</button>
+    </section>
+
+    <dialog class="eden-dialog" id="eden-dialog" aria-labelledby="eden-dialog-heading">
+      <div class="eden-inner">
+        <button class="eden-close" id="eden-close" type="button" aria-label="Close">&times;</button>
+        <h2 id="eden-dialog-heading">Our Little Piece of Eden</h2>
+        <p>Eden is not by request. Only the chosen enter.</p>
+        <form class="eden-form" id="eden-code-form" novalidate>
+          <label for="eden-code">Referral code</label>
+          <input id="eden-code" type="text" name="referral-code" placeholder="Enter your referral code" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          <button class="eden-continue" type="submit">Continue</button>
+        </form>
+        <div class="eden-divider" aria-hidden="true"><span>or</span></div>
+        <p class="eden-already">Already have access?</p>
+        <button class="eden-login" id="eden-login" type="button">Log in</button>
+        <p class="eden-note" id="eden-note" role="status"></p>
+      </div>
+    </dialog>
+
+    <footer>
+      <div class="brand">Luiso.ai</div>
+      <p>Miami &amp; beyond &middot; @luiso.ai</p>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="#terms">Terms &amp; Conditions</a>
+      </nav>
+    </footer>
+
+    <!-- Terms & Conditions — draft for review -->
+    <article class="terms-page" id="terms" aria-labelledby="terms-heading" hidden>
+      <a class="terms-back" href="#">&larr; Back to Luiso</a>
+      <img class="terms-logo" src="/media/asset-09.png" alt="" />
+      <h1 id="terms-heading" tabindex="-1">Terms &amp; Conditions</h1>
+      <p class="terms-draft"><strong>Draft for review</strong><br />
+      This is a working draft prepared for Luiso&rsquo;s review. It is not yet in effect and should be checked by a qualified lawyer before Luiso launches or these terms are relied on.</p>
+      <p class="terms-updated">Draft &middot; December 2026</p>
+
+      <h2>1. About Luiso</h2>
+      <p>Luiso (Luiso.ai) is an AI-powered curated concierge service, based in Miami and serving clients in Miami &amp; beyond. Luiso helps you plan travel and arrange stays, cars, yachts and services &mdash; including housekeeping, reservations, private chefs and a chauffeur on call &mdash; through one conversation.</p>
+      <p>By joining the waitlist, creating an account, or using Luiso, you agree to these Terms &amp; Conditions. If you do not agree, please do not use Luiso.</p>
+
+      <h2>2. Who can use Luiso</h2>
+      <p>You must be at least 18 years old and able to enter into a binding agreement. You are responsible for the accuracy of the information you give us and for keeping your account, phone number and access codes secure. Tell us promptly if you believe your account has been used without your permission.</p>
+
+      <h2>3. Three ways to join</h2>
+      <ul>
+        <li><strong>Clients</strong> book stays, cars and yachts and request services.</li>
+        <li><strong>Suppliers</strong> are businesses that offer services through Luiso. Suppliers provide their company information and website and may only offer services once approved by Luiso.</li>
+        <li><strong>Helpers</strong> pick up gigs in their area and category and are paid for the work they do. Anyone can apply to help &mdash; this is separate from Eden &mdash; and helpers must provide accurate information about where they work and what they can help with.</li>
+      </ul>
+      <p>Joining the waitlist does not guarantee access, approval, bookings or work. Luiso may approve, decline or remove any client, supplier or helper at its discretion.</p>
+
+      <h2>4. Bookings and services</h2>
+      <p>Luiso arranges services provided by third parties &mdash; including venues, property managers, captains, crew, chefs, drivers and other suppliers and helpers. Availability, pricing and details are confirmed with you before a booking is completed. A booking is only confirmed once Luiso tells you it is confirmed.</p>
+      <p>Prices may include Luiso&rsquo;s service fee or commission. Where a venue or supplier pays Luiso a commission, that cost is not added to what you pay; where no commission is paid, a service fee may be added and shown to you before you confirm. Third-party terms (for example, a venue&rsquo;s, hotel&rsquo;s or charter operator&rsquo;s own rules) may also apply to your booking.</p>
+      <p>You are responsible for arriving on time, meeting any venue or supplier requirements (such as age limits, dress codes, licences or deposits), and for the conduct of your guests.</p>
+
+      <h2>5. Treasure</h2>
+      <p>Treasure lets members offer things they will not use &mdash; such as event tickets, reservations or nights in a stay &mdash; for another member to take. Listings must be genuine, accurately described, and yours to offer. Luiso may remove any listing, and may hold payment until the transfer is confirmed. Treasure must not be used to sell anything illegal, counterfeit, or in breach of the original provider&rsquo;s terms.</p>
+
+      <h2>6. Eden</h2>
+      <p>Our Little Piece of Eden is a confidential, invitation-only circle within Luiso. Entry is by invitation and referral code only; there is no application process and no guarantee of entry. What is shared inside Eden is private to its members.</p>
+      <ul>
+        <li>No screenshots, screen recordings, photographs or other capture of Eden content is allowed.</li>
+        <li>Do not share, forward or disclose Eden content, member identities or referral codes outside Eden.</li>
+        <li>Breaking these rules may lead to immediate removal from Eden and from Luiso.</li>
+      </ul>
+
+      <h2>7. Messages and safety</h2>
+      <p>Communication between clients, helpers, suppliers and venues stays inside Luiso. Do not share personal contact details &mdash; such as phone numbers, email addresses or social media handles &mdash; in messages, and do not try to move a booking or payment outside Luiso.</p>
+      <p>To keep everyone safe, Luiso may monitor messages. Messages that contain prohibited or risky content &mdash; including anything relating to illegal drugs or other illegal, harmful or unsafe activity &mdash; may be flagged, removed or made to disappear, and the people in the conversation may be notified. Luiso may also warn, suspend or remove anyone who breaks these rules, and may report illegal activity to the authorities.</p>
+
+      <h2>8. Payments</h2>
+      <p>Payments for bookings, services and Treasure are made through Luiso&rsquo;s payment providers. You authorise Luiso to charge the payment method you provide for confirmed bookings, service fees, deposits, and any charges you agree to (such as damage, extra time or additional services). Helpers and suppliers are paid through Luiso for completed work, less any agreed Luiso fee.</p>
+
+      <h2>9. Cancellations and refunds</h2>
+      <p>Cancellation and refund terms depend on the service, venue or supplier and will be shown or confirmed before you book. Some bookings &mdash; such as tickets, tables and charters &mdash; may be non-refundable. If Luiso or a supplier cancels a confirmed booking, we will offer a suitable alternative or a refund of what you paid for that booking.</p>
+
+      <h2>10. Your responsibilities</h2>
+      <ul>
+        <li>Give accurate information and keep it up to date.</li>
+        <li>Use Luiso only for lawful purposes and treat other members, helpers, suppliers and venue staff with respect.</li>
+        <li>Do not misuse Luiso &mdash; including fraud, impersonation, harassment, spam, scraping, or attempting to access another person&rsquo;s account or private areas such as Eden without invitation.</li>
+        <li>Suppliers and helpers must hold any licences, insurance and permissions their services require, and must deliver services as described.</li>
+      </ul>
+
+      <h2>11. Luiso&rsquo;s content and yours</h2>
+      <p>The Luiso name, logo, design and content belong to Luiso and may not be copied or used without permission. Content you share with Luiso (such as messages, listing details and photos) remains yours, but you give Luiso permission to use it to operate and improve the service.</p>
+
+      <h2>12. Availability and liability</h2>
+      <p>Luiso is provided &ldquo;as is&rdquo; and may change, pause or end at any time, especially while it is in waitlist and early launch. Luiso arranges services provided by third parties and is not responsible for their acts or omissions, but we will always try to put things right. To the fullest extent allowed by law, Luiso&rsquo;s liability is limited to the amount you paid Luiso for the booking or service concerned. Nothing in these terms limits liability that cannot legally be limited.</p>
+
+      <h2>13. Ending your use</h2>
+      <p>You may stop using Luiso at any time. Luiso may suspend or close your access if you break these terms, misuse the service, or put other members at risk. Sections that by their nature should continue &mdash; including confidentiality, payments owed and liability &mdash; will continue after your access ends.</p>
+
+      <h2>14. Changes to these terms</h2>
+      <p>Luiso may update these Terms &amp; Conditions from time to time. The updated version will be posted here with a new date, and continuing to use Luiso after a change means you accept the updated terms.</p>
+
+      <h2>15. Governing law</h2>
+      <p>These terms are governed by the laws of the State of Florida, United States, and disputes will be handled in the courts of Miami-Dade County, Florida &mdash; to be confirmed on legal review of this draft.</p>
+
+      <h2>16. Contact</h2>
+      <p>Questions about these terms: reach Luiso through Luiso.ai or @luiso.ai.</p>
+
+      <div class="terms-rule" aria-hidden="true"></div>
+      <p style="margin-top: 28px;"><a class="terms-back" href="#">&larr; Back to Luiso</a></p>
+    </article>
+
+    <button class="chat-open" id="chat-open" type="button" aria-expanded="false" aria-controls="chat-panel">
+      <img src="/media/asset-01.png" alt="" aria-hidden="true" />
+      Ask Luiso
+    </button>
+
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Ask Luiso" hidden>
+      <div class="chat-head">
+        <img src="/media/asset-01.png" alt="" aria-hidden="true" />
+        <div>
+          <h2>Ask Luiso</h2>
+          <p>Travelers join by email. Hosts &amp; helpers apply with a phone code.</p>
+        </div>
+        <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+      </div>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Conversation with Luiso"></div>
+      <div class="chat-chips" aria-label="Quick questions">
+        <button class="chat-chip" type="button">What is Luiso?</button>
+        <button class="chat-chip" type="button">What can I book?</button>
+        <button class="chat-chip" type="button">How does booking work?</button>
+        <button class="chat-chip" type="button">How do I join?</button>
+        <button class="chat-chip" type="button">Terms of use</button>
+        <button class="chat-chip" type="button">Who is behind Luiso?</button>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <label class="chat-label" for="chat-input" hidden>Ask Luiso a question</label>
+        <input id="chat-input" type="text" placeholder="Ask about Luiso&hellip;" autocomplete="off" />
+        <button class="chat-send" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5" /><path d="M5 12l7-7 7 7" /></svg>
+        </button>
+      </form>
+    </section>
