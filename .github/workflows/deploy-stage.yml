@@ -32,7 +32,7 @@ jobs:
       - name: Publish stage.luiso.ai
         env:
           DEPLOY_KEY: ${{ secrets.STAGE_DEPLOY_KEY }}
-          STAGE_REPO: brokrinc/luisoAi-stage
+          STAGE_REPO: faizan0273/luisoAi-stage
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/luiso_stage

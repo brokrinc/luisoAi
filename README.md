@@ -29,7 +29,7 @@ The sites are hosted on GitHub Pages. In the GoDaddy DNS panel for `luiso.ai`, a
 | A | `@` | `185.199.109.153` |
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
-| CNAME | `www` | `brokrinc.github.io` |
-| CNAME | `stage` | `brokrinc.github.io` |
+| CNAME | `www` | `faizan0273.github.io` |
+| CNAME | `stage` | `faizan0273.github.io` |
 
 Remove any existing A, AAAA, or CNAME records on `@`, `www`, or `stage` that point somewhere else. GitHub issues the HTTPS certificates after these records propagate.
