@@ -29,7 +29,7 @@ Math.round(from[2] + (next[2] - from[2]) * mix),
 export function bootLogoAnimation() {
 const stage = document.querySelector('.hero .logo-stage');
 if (!stage) return () => {};
-const base = stage.querySelector('#logo-base, .logo-base'); document.querySelectorAll('img[src*="E4E2FB4C"]').forEach((img) => { img.style.mixBlendMode = 'screen'; });
+const base = stage.querySelector('#logo-base, .logo-base'); document.querySelectorAll('img[src*="E4E2FB4C"]').forEach((img) => { img.style.mixBlendMode = 'screen'; const existingFilter = getComputedStyle(img).filter; img.style.filter = `${existingFilter && existingFilter !== 'none' ? `${existingFilter} ` : ''}contrast(1.85) brightness(1.03)`; });
 const colourCanvas = stage.querySelector('.logo-color');
 const electricCanvas = stage.querySelector('.logo-electric');
 const glow = stage.querySelector('.logo-glow');
