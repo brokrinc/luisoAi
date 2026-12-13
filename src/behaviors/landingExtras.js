@@ -261,7 +261,7 @@ export function initLandingExtras() {
 
   function referralHtml() { var h = ''; if (referral.position) h += '<div class="luiso-ref-place">Your place in line: ' + referral.position + '</div>'; if (referral.link) { h += '<p>Skip ahead in line by referring friends using your link below. Each friend who joins with your link moves you up 1 place.</p>'; h += '<div class="luiso-ref-pill"><input readonly value="' + referral.link + '" aria-label="Your referral link"><button type="button" class="luiso-ref-copy" aria-label="Copy referral link">⧉</button></div>'; h += '<div class="luiso-ref-share"><button type="button" data-share="native">Share</button><button type="button" data-share="email">Email</button><button type="button" data-share="x">X</button><button type="button" data-share="facebook">Facebook</button><button type="button" data-share="whatsapp">WhatsApp</button></div>'; if (referral.count) h += '<p>' + referral.count + ' friends referred so far.</p>'; } return h; } function bindReferral(box) { var copy = box.querySelector('.luiso-ref-copy'); if (copy) copy.onclick = function () { var done = function () { copy.textContent = '✓'; }; if (navigator.clipboard) navigator.clipboard.writeText(referral.link).then(done).catch(done); else { var i = box.querySelector('.luiso-ref-pill input'); if (i) { i.select(); document.execCommand('copy'); } done(); } }; box.querySelectorAll('[data-share]').forEach(function (b) { b.onclick = function () { var text = 'Join me on the Luiso waitlist'; var url = encodeURIComponent(referral.link); var t = encodeURIComponent(text); var kind = b.getAttribute('data-share'); if (kind === 'native' && navigator.share) { navigator.share({ title: 'Luiso', text: text, url: referral.link }).catch(function () {}); return; } var href = kind === 'email' ? 'mailto:?subject=' + encodeURIComponent('Luiso waitlist') + '&body=' + t + '%20' + url : kind === 'x' ? 'https://twitter.com/intent/tweet?text=' + t + '&url=' + url : kind === 'facebook' ? 'https://www.facebook.com/sharer/sharer.php?u=' + url : kind === 'whatsapp' ? 'https://wa.me/?text=' + t + '%20' + url : ''; if (href) window.open(href, '_blank', 'noopener'); }; }); } function showWaitSteps(wform, email) {
     if (window.__luisoWaitCountRefresh) window.__luisoWaitCountRefresh();
-    var answers = { email: email, interest: 'waitlist', source: 'landing-waitlist-steps' };
+    var answers = { email: email, interest: 'waitlist', source: 'landing-waitlist-steps', referredBy: referral.code || undefined, referralCode: referral.code || undefined };
     var box = document.createElement('div');
     box.className = 'luiso-wait-steps';
     wform.style.display = 'none';
@@ -274,7 +274,7 @@ export function initLandingExtras() {
       }).catch(function () {});
     }
     function done() {
-      box.innerHTML = '<p class="luiso-wait-done">You are on the list. Thank you.</p>';
+      box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' + referralHtml(); bindReferral(box);
     }
     function step1() {
       box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' +
