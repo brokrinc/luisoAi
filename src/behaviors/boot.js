@@ -393,8 +393,7 @@ export function bootLanding() {
             input.focus();
             return;
           }
-          note.innerHTML = 'Thank you — the waitlist opens at launch. Follow <strong>@luiso.ai</strong> to know the moment we\u2019re live.';
-          input.value = '';
+          var button = form.querySelector('button[type="submit"]');    if (button) button.disabled = true;    note.textContent = 'Joining the waitlist...';    fetch('https://mdwirmjgwa.execute-api.us-east-1.amazonaws.com/waitlist', {      method: 'POST',      headers: {'Content-Type': 'application/json'},      body: JSON.stringify({email: value, interest: 'waitlist'})    }).then(function (response) {      if (!response.ok) throw new Error('waitlist failed');      return response.json();    }).then(function () {      note.innerHTML = 'Thank you — the waitlist opens at launch. Follow <strong>@luiso.ai</strong> to know the moment we\u2019re live.';      input.value = '';    }).catch(function () {      note.textContent = 'We could not save your email. Please try again.';    }).then(function () {      if (button) button.disabled = false;    });
         });
 
         var guide = document.getElementById('guide');
