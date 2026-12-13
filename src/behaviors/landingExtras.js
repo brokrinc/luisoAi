@@ -274,7 +274,7 @@ export function initLandingExtras() {
       }).catch(function () {});
     }
     function done() {
-      box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' + referralHtml() + referralHtml(); bindReferral(box);
+      box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' + referralHtml(); bindReferral(box);
     }
     function step1() {
       box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' + referralHtml() +
