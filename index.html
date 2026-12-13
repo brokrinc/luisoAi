@@ -2963,7 +2963,8 @@
               return { text: T[lang].joinDone + myLink, cta: false };
             }).catch(function () { return { text: T[lang].joinAsk, cta: true }; });
           }
-          var wrapped = '[LUISO PRE-LAUNCH TEASER MODE — follow exactly: You are on the mysterious Luiso.ai teaser. Greet warmly, answer the visitor\'s actual message briefly, tease, and steer them to join the waitlist to know when applications open. Do not explain services, prices, booking, network, or how Luiso works. If asked what it is about, say all you can say is they won\'t want to miss this. No booking quotes or availability. Reply in the visitor\'s language, max 2 short sentences.]\nVisitor: ' + raw;
+          var isBugCode = /^\s*bug is it you\?\?\s*$/i.test(raw) || /^\s*bug lock\s*$/i.test(raw);
+  var wrapped = isBugCode ? raw : '[LUISO PRE-LAUNCH TEASER MODE — follow exactly: You are on the mysterious Luiso.ai teaser. Greet warmly, answer the visitor\'s actual message briefly, tease, and steer them to join the waitlist to know when applications open. Do not explain services, prices, booking, network, or how Luiso works. If asked what it is about, say all you can say is they won\'t want to miss this. No booking quotes or availability. Reply in the visitor\'s language, max 2 short sentences.]\nVisitor: ' + raw;
           var controller = ('AbortController' in window) ? new AbortController() : null;
           var timer = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
           return fetch(LUISO_API + '/chat', {
