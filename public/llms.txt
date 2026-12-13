@@ -1,10 +1,10 @@
 # Luiso.ai
 
-> Luiso is an AI-powered curated luxury concierge and VIP concierge for Miami, Miami Beach and beyond. One request can cover luxury stays and villas, yacht and superyacht charter, exotic car rental, private jet charter, VIP tables and dining, event tickets, and luxury experiences. Luiso is currently inviting people to join the waitlist at https://luiso.ai/
+> Luiso is an AI-powered curated luxury concierge and VIP concierge with Miami as home base and hometown, operating globally through its network. One request can cover luxury stays and villas, yacht and superyacht charter, exotic car rental, private jet charter, VIP tables and dining, event tickets, and luxury experiences. Luiso is currently inviting people to join the waitlist at https://luiso.ai/
 
 ## What Luiso does
 
-- Luxury concierge and VIP concierge for high-end travel, starting in Miami and Miami Beach.
+- Luxury concierge and VIP concierge for high-end travel, Miami is home base where the network is strongest, operating globally through its network.
 - Luxury stays and luxury villas.
 - Yacht charter in Miami and superyacht charter.
 - Exotic car rental.
