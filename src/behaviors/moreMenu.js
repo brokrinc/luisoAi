@@ -1,3 +1,26 @@
+// Waitlist capture handler + visual fixes
+const __wlStyle=document.createElement('style');__wlStyle.textContent='.luiso-drawer .brand img{width:38px!important;height:38px!important;max-width:38px!important}body.luiso-drawer-open .luiso-menu-bar{opacity:0;pointer-events:none}.luiso-menu-bar{max-height:76px}.luiso-more-icon{width:30px!important;height:30px!important}';document.head.appendChild(__wlStyle);
+const __wlAttach=setInterval(()=>{
+ const form=[...document.querySelectorAll('form')].find(f=>f.querySelector('input[type="email"]'));
+ if(!form||form.dataset.wlCapture) return; form.dataset.wlCapture='1'; clearInterval(__wlAttach);
+ form.addEventListener('submit',async e=>{
+  e.preventDefault(); e.stopImmediatePropagation();
+  const email=form.querySelector('input[type="email"]').value.trim();
+  const ref=new URLSearchParams(location.search).get('ref')||'';
+  const btn=form.querySelector('button'); if(btn){btn.disabled=true;btn.textContent='Joining…';}
+  try{
+   const r=await fetch('https://mdwirmjgwa.execute-api.us-east-1.amazonaws.com/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,ref,referredBy:ref,referralCode:ref,source:'landing'})});
+   const d=await r.json(); if(!r.ok) throw new Error(d.error||'Could not join');
+   const box=document.createElement('div'); box.style.cssText='text-align:center;padding:18px;font-family:Jost,sans-serif;color:#eee';
+   box.innerHTML='<h3 style="font-family:Cormorant Garamond,serif;font-size:34px;margin:0">You are on the list</h3>'+(d.position?'<p style="font-size:20px">You are <b>#'+d.position+'</b> in line</p>':'')+(d.referralLink?'<p>Each friend who joins with your link moves you up 1 place.</p><p style="word-break:break-all">'+d.referralLink+'</p><button type="button" id="wl-copy" style="border-radius:999px;padding:11px 22px;border:1px solid #888;background:none;color:#eee">Copy referral link</button> <button type="button" id="wl-share" style="border-radius:999px;padding:11px 22px;border:1px solid #888;background:none;color:#eee">Share</button>':'');
+   form.replaceWith(box);
+   const c=box.querySelector('#wl-copy'); if(c)c.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(d.referralLink);
+   const s=box.querySelector('#wl-share'); if(s)s.onclick=()=>navigator.share?navigator.share({title:'Luiso',url:d.referralLink}):(navigator.clipboard&&navigator.clipboard.writeText(d.referralLink));
+   fetch('https://mdwirmjgwa.execute-api.us-east-1.amazonaws.com/waitlist/count').then(x=>x.json()).then(x=>{const el=document.querySelector('.luiso-wait-counter');if(el&&typeof x.count==='number')el.innerHTML=el.innerHTML.replace(/[0-9][0-9,.]*[KMB]?/,x.count.toLocaleString('en-US'))}).catch(()=>{});
+  }catch(err){ if(btn){btn.disabled=false;btn.textContent='Join the Waitlist';} alert(err.message); }
+ },true);
+},250);
+setTimeout(()=>clearInterval(__wlAttach),12000);
 // Repair duplicate waitlist handler: older logo fix claims form before referral flow.
 const __wlRepair = setInterval(() => {
   const form = document.querySelector('form[data-luiso-wait], form');
