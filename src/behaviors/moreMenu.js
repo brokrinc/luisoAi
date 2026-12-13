@@ -1,3 +1,24 @@
+// Attach to every email form; fix drawer logo size inline
+setInterval(()=>{const img=document.querySelector('.luiso-drawer .brand img');if(img){img.style.setProperty('width','38px','important');img.style.setProperty('height','38px','important');img.style.setProperty('max-width','38px','important');}},400);
+setInterval(()=>{
+ document.querySelectorAll('form').forEach(form=>{
+  if(form.dataset.wlCapture2||!form.querySelector('input[type="email"]'))return; form.dataset.wlCapture2='1';
+  form.addEventListener('submit',async e=>{
+   const email=form.querySelector('input[type="email"]').value.trim(); if(!email.includes('@'))return;
+   e.preventDefault(); e.stopImmediatePropagation();
+   const ref=new URLSearchParams(location.search).get('ref')||'';
+   try{
+    const r=await fetch('https://mdwirmjgwa.execute-api.us-east-1.amazonaws.com/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,ref,referredBy:ref,referralCode:ref,source:'landing'})});
+    const d=await r.json(); if(!r.ok)throw new Error(d.error||'Could not join');
+    const box=document.createElement('div');box.style.cssText='text-align:center;padding:18px;font-family:Jost,sans-serif;color:#eee';
+    box.innerHTML='<h3 style="font-family:Cormorant Garamond,serif;font-size:34px;margin:0">You are on the list</h3>'+(d.position?'<p style="font-size:20px">You are <b>#'+d.position+'</b> in line</p>':'')+(d.referralLink?'<p>Each friend who joins with your link moves you up 1 place.</p><p style="word-break:break-all">'+d.referralLink+'</p><button type="button" id="wl-copy2" style="border-radius:999px;padding:11px 22px;border:1px solid #888;background:none;color:#eee">Copy referral link</button> <button type="button" id="wl-share2" style="border-radius:999px;padding:11px 22px;border:1px solid #888;background:none;color:#eee">Share</button>':'');
+    form.replaceWith(box);
+    const c=box.querySelector('#wl-copy2');if(c)c.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(d.referralLink);
+    const s=box.querySelector('#wl-share2');if(s)s.onclick=()=>navigator.share?navigator.share({title:'Luiso',url:d.referralLink}):(navigator.clipboard&&navigator.clipboard.writeText(d.referralLink));
+   }catch(err){alert(err.message)}
+  },true);
+ });
+},300);
 // Persistent More transform (bottom bar may be rebuilt after init)
 setInterval(()=>{
  const b=document.querySelector('.luiso-menu-bar [data-menu="info"]');
