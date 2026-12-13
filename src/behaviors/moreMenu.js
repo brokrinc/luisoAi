@@ -1,3 +1,12 @@
+// Persistent More transform (bottom bar may be rebuilt after init)
+setInterval(()=>{
+ const b=document.querySelector('.luiso-menu-bar [data-menu="info"]');
+ if(b && document.querySelector('.luiso-drawer')){
+  b.dataset.menu='more'; b.setAttribute('aria-label','More');
+  b.innerHTML='<span class="luiso-more-icon" style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 10h10M7 14h10"/></svg></span><span>More</span>';
+  if(!b.dataset.moreBound){b.dataset.moreBound='1';b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();document.body.classList.toggle('luiso-drawer-open');},true);}
+ }
+},400);
 // Waitlist capture handler + visual fixes
 const __wlStyle=document.createElement('style');__wlStyle.textContent='.luiso-drawer .brand img{width:38px!important;height:38px!important;max-width:38px!important}body.luiso-drawer-open .luiso-menu-bar{opacity:0;pointer-events:none}.luiso-menu-bar{max-height:76px}.luiso-more-icon{width:30px!important;height:30px!important}';document.head.appendChild(__wlStyle);
 const __wlAttach=setInterval(()=>{
