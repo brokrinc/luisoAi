@@ -12,8 +12,8 @@ export function initLogoChatFix() {
   var style = document.createElement('style');
   style.id = 'luiso-fix-style';
   style.textContent = `
-    #logo-stage{background:transparent!important;height:auto!important;min-height:0!important}
-    .luiso-flow-wrap{position:relative;width:min(58vw,300px);aspect-ratio:1/1;margin:0 auto;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent}
+    img[src*="luiso-logo-stroke-fixed-transparent"]:not(.luiso-flow-base){max-width:min(150px,42vw)!important;width:auto!important;height:auto!important;display:block;margin-left:auto;margin-right:auto;object-fit:contain;background:transparent!important} #logo-stage{background:transparent!important;height:auto!important;min-height:0!important}
+    .luiso-flow-wrap{position:relative;width:min(52vw,280px);aspect-ratio:1/1;margin:0 auto;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent}
     .luiso-flow-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent!important;display:block}
     .luiso-flow-overlay{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(115deg,#19c37d 0%,#0aa2ff 22%,#ff3b30 45%,#f5c542 65%,#8a5a2b 82%,#e8edf2 100%);background-size:300% 300%}
     @supports (-webkit-mask-image:linear-gradient(#000,#000)) or (mask-image:linear-gradient(#000,#000)){
