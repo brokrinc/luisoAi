@@ -25,7 +25,7 @@ export function initLogoChatFix() {
     .chat-open img{width:38px;height:38px}
     .chat-head img{width:48px;height:48px}
     .chat-open{background:rgba(5,6,7,.66)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-    #chat-panel{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;margin:0!important;border-radius:0!important;padding:0!important;z-index:9990!important;display:flex;flex-direction:column;background:#050607!important;box-sizing:border-box}
+    #chat-panel[hidden]{display:none!important} #chat-panel{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;margin:0!important;border-radius:0!important;padding:0!important;z-index:9990!important;display:flex;flex-direction:column;background:#050607!important;box-sizing:border-box}
     .chat-head{flex:none;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid rgba(255,255,255,.12);font-family:Jost,system-ui,sans-serif}
     #chat-messages,.chat-messages{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;width:min(820px,100%);margin:0 auto;padding:22px 18px 28px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
     .chat-msg{max-width:86%;padding:12px 16px;border-radius:20px;font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
@@ -36,7 +36,7 @@ export function initLogoChatFix() {
     .chat-chips{display:none!important}
     #chat-form,.chat-form{flex:none;width:min(820px,100%);margin:0 auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;box-sizing:border-box;background:#050607;border-top:1px solid rgba(255,255,255,.1)}
     #chat-input{flex:1 1 auto;min-width:0;min-height:52px;border-radius:26px;padding:0 18px;font-size:17px;font-family:Jost,system-ui,sans-serif;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);outline:none;box-sizing:border-box}
-    #chat-send{width:52px!important;height:52px!important;flex:0 0 52px!important;aspect-ratio:1/1;border-radius:50%!important;display:grid;place-items:center;padding:0;background:linear-gradient(135deg,#19c37d,#0aa2ff);color:#fff;border:0;font-size:20px;cursor:pointer}
+    #chat-send,.chat-send{width:52px!important;height:52px!important;flex:0 0 52px!important;aspect-ratio:1/1;border-radius:50%!important;display:grid;place-items:center;padding:0;background:linear-gradient(135deg,#19c37d,#0aa2ff);color:#fff;border:0;font-size:20px;cursor:pointer}
     .luiso-retry{margin-top:10px;display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid rgba(245,197,66,.6);background:transparent;color:#f5c542;font-family:Jost,system-ui,sans-serif;font-size:15px;cursor:pointer}
     .luiso-circle,button.chat-close,button.sheet-close,button.auth-close,button.close-btn,button.icon-btn,button.info-btn,button.modal-close,button[class*="close"],button[aria-label="Close"],button[aria-label="Close chat"]{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;min-height:40px!important;max-height:40px!important;flex:0 0 40px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;display:inline-grid!important;place-items:center!important;line-height:1!important;box-sizing:border-box!important}
   `;
@@ -105,7 +105,7 @@ export function initLogoChatFix() {
   var messages = document.getElementById('chat-messages');
   var form = document.getElementById('chat-form');
   var input = document.getElementById('chat-input');
-  if (panel && panel.parentNode !== document.body) document.body.appendChild(panel);
+  if (panel && panel.parentNode !== document.body) document.body.appendChild(panel); if (panel && form && form.parentNode !== panel) panel.appendChild(form); var chips = document.querySelector('.chat-chips'); if (chips) chips.remove();
 
   function greeting() {
     try {
