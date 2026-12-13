@@ -58,7 +58,7 @@ export function initLogoChatFix() {
     });
   }
 
-  function tagCircles() { document.querySelectorAll('button').forEach(function (b) { if (/^log in/i.test((b.textContent || '').trim())) b.classList.add('luiso-login-btn'); });
+  function tagCircles() { document.querySelectorAll('button').forEach(function (b) { if (/log in/i.test((b.textContent || '').trim())) b.classList.add('luiso-login-btn'); });
     document.querySelectorAll('button').forEach(function (b) {
       var t = (b.textContent || '').trim();
       var label = (b.getAttribute('aria-label') || '').toLowerCase();
