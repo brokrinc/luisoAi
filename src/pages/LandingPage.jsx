@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import markup from "../content/markup.html?raw";
-import { bootLanding } from "../behaviors/boot";
+import { bootLanding } from "../behaviors/boot"; import { bootLogoAnimation } from "../behaviors/logoAnimation";
 import AuthPanel from "../components/AuthPanel";
 
 export default function LandingPage() {
@@ -9,9 +9,9 @@ useLayoutEffect(() => {
 const host = hostRef.current;
 if (!host) return undefined;
 host.innerHTML = markup;
-bootLanding();
+bootLanding(); const stopLogoAnimation = bootLogoAnimation();
 return () => {
-delete document.documentElement.dataset.luisoBooted;
+stopLogoAnimation(); delete document.documentElement.dataset.luisoBooted;
 host.innerHTML = "";
 };
 }, []);
