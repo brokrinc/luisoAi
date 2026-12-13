@@ -13,7 +13,7 @@ export function initLogoChatFix() {
   style.id = 'luiso-fix-style';
   style.textContent = `
     #logo-stage{background:transparent!important;height:auto!important;min-height:0!important}
-    .luiso-flow-wrap{position:relative;width:min(68vw,380px);aspect-ratio:1/1;margin:0 auto;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent}
+    .luiso-flow-wrap{position:relative;width:min(58vw,300px);aspect-ratio:1/1;margin:0 auto;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent}
     .luiso-flow-base{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent!important;display:block}
     .luiso-flow-overlay{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(115deg,#19c37d 0%,#0aa2ff 22%,#ff3b30 45%,#f5c542 65%,#8a5a2b 82%,#e8edf2 100%);background-size:300% 300%}
     @supports (-webkit-mask-image:linear-gradient(#000,#000)) or (mask-image:linear-gradient(#000,#000)){
@@ -33,7 +33,7 @@ export function initLogoChatFix() {
     .chat-msg.from-luiso{align-self:flex-start;background:rgba(255,255,255,.07);color:#f2f4f6;border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:6px}
     .chat-msg.typing{letter-spacing:3px;animation:luisoPulse .8s ease-in-out infinite alternate}
     @keyframes luisoPulse{from{opacity:.45}to{opacity:1}}
-    .chat-chips{display:none!important}
+    .chat-chips{display:none!important} body.luiso-chat-open .chat-open,body.luiso-chat-open .luiso-login-btn{opacity:0!important;pointer-events:none!important}
     #chat-form,.chat-form{flex:none;width:min(820px,100%);margin:0 auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;box-sizing:border-box;background:#050607;border-top:1px solid rgba(255,255,255,.1)}
     #chat-input{flex:1 1 auto;min-width:0;min-height:52px;border-radius:26px;padding:0 18px;font-size:17px;font-family:Jost,system-ui,sans-serif;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);outline:none;box-sizing:border-box}
     #chat-send,.chat-send{width:52px!important;height:52px!important;flex:0 0 52px!important;aspect-ratio:1/1;border-radius:50%!important;display:grid;place-items:center;padding:0;background:linear-gradient(135deg,#19c37d,#0aa2ff);color:#fff;border:0;font-size:20px;cursor:pointer}
@@ -58,7 +58,7 @@ export function initLogoChatFix() {
     });
   }
 
-  function tagCircles() {
+  function tagCircles() { document.querySelectorAll('button').forEach(function (b) { if (/^log in/i.test((b.textContent || '').trim())) b.classList.add('luiso-login-btn'); });
     document.querySelectorAll('button').forEach(function (b) {
       var t = (b.textContent || '').trim();
       var label = (b.getAttribute('aria-label') || '').toLowerCase();
@@ -130,7 +130,7 @@ export function initLogoChatFix() {
   function applyGreeting() {
     if (!messages) return;
     if (messages.querySelector('.from-user')) return;
-    var first = messages.querySelector('.from-luiso');
+    var luisoMsgs = messages.querySelectorAll('.from-luiso'); var first = luisoMsgs[0]; for (var gi = 1; gi < luisoMsgs.length; gi++) { if (/^(welcome|hey|hello|hi)\b/i.test((luisoMsgs[gi].textContent || '').trim())) luisoMsgs[gi].remove(); }
     if (first && /^(welcome|hey|hello|hi)\b/i.test((first.textContent || '').trim())) {
       first.textContent = greeting();
     } else if (!first) {
@@ -212,7 +212,7 @@ export function initLogoChatFix() {
   if (panel && window.MutationObserver) {
     new MutationObserver(function () {
       var open = panel.classList.contains('open');
-      document.body.style.overflow = open ? 'hidden' : '';
+      document.body.style.overflow = open ? 'hidden' : ''; document.body.classList.toggle('luiso-chat-open', open);
       if (open) {
         swapLogos();
         tagCircles();
