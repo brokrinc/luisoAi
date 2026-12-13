@@ -24,7 +24,7 @@ export function initLogoChatFix() {
     .chat-open img,.chat-head img{object-fit:contain;background:transparent!important;border-radius:0!important;flex:none}
     .chat-open img{width:38px;height:38px}
     .chat-head img{width:48px;height:48px}
-    .chat-open{background:rgba(5,6,7,.66)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+    .chat-open{right:max(18px,calc((100vw - 1240px)/2))!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;min-height:56px!important;box-sizing:border-box} .luiso-login-btn.luiso-floating-pill{left:max(18px,calc((100vw - 1240px)/2))!important;right:auto!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;min-height:56px!important;box-sizing:border-box;display:inline-flex!important;align-items:center!important} .chat-open{background:rgba(5,6,7,.66)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
     #chat-panel[hidden]{display:none!important} #chat-panel{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;margin:0!important;border-radius:0!important;padding:0!important;z-index:9990!important;display:flex;flex-direction:column;background:#050607!important;box-sizing:border-box}
     .chat-head{flex:none;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid rgba(255,255,255,.12);font-family:Jost,system-ui,sans-serif}
     #chat-messages,.chat-messages{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;width:min(820px,100%);margin:0 auto;padding:22px 18px 28px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
@@ -33,11 +33,11 @@ export function initLogoChatFix() {
     .chat-msg.from-luiso{align-self:flex-start;background:rgba(255,255,255,.07);color:#f2f4f6;border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:6px}
     .chat-msg.typing{letter-spacing:3px;animation:luisoPulse .8s ease-in-out infinite alternate}
     @keyframes luisoPulse{from{opacity:.45}to{opacity:1}}
-    .chat-chips{display:none!important} body.luiso-chat-open .chat-open,body.luiso-chat-open .luiso-login-btn{opacity:0!important;pointer-events:none!important}
+    .chat-chips{display:none!important} body.luiso-overlay-open .chat-open,body.luiso-overlay-open .luiso-login-btn,body.luiso-overlay-open .luiso-floating-pill{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
     #chat-form,.chat-form{flex:none;width:min(820px,100%);margin:0 auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;box-sizing:border-box;background:#050607;border-top:1px solid rgba(255,255,255,.1)}
     #chat-input{flex:1 1 auto;min-width:0;min-height:52px;border-radius:26px;padding:0 18px;font-size:17px;font-family:Jost,system-ui,sans-serif;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);outline:none;box-sizing:border-box}
     #chat-send,.chat-send{width:52px!important;height:52px!important;flex:0 0 52px!important;aspect-ratio:1/1;border-radius:50%!important;display:grid;place-items:center;padding:0;background:linear-gradient(135deg,#19c37d,#0aa2ff);color:#fff;border:0;font-size:20px;cursor:pointer}
-    .luiso-retry{margin-top:10px;display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid rgba(245,197,66,.6);background:transparent;color:#f5c542;font-family:Jost,system-ui,sans-serif;font-size:15px;cursor:pointer}
+    .luiso-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.luiso-actions button{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-family:Jost,system-ui,sans-serif;font-size:15px;cursor:pointer} .luiso-retry{margin-top:10px;display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid rgba(245,197,66,.6);background:transparent;color:#f5c542;font-family:Jost,system-ui,sans-serif;font-size:15px;cursor:pointer}
     .luiso-circle,button.chat-close,button.sheet-close,button.auth-close,button.close-btn,button.icon-btn,button.info-btn,button.modal-close,button[class*="close"],button[aria-label="Close"],button[aria-label="Close chat"]{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;min-height:40px!important;max-height:40px!important;flex:0 0 40px!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;display:inline-grid!important;place-items:center!important;line-height:1!important;box-sizing:border-box!important}
   `;
   document.head.appendChild(style);
@@ -118,7 +118,7 @@ export function initLogoChatFix() {
         if (name) return 'Hey ' + name.split(' ')[0] + '. What can I do?';
       }
     } catch (e) {}
-    return 'Hey. What can I do for you?';
+    return 'Hey. I can tell you what you can do with Luiso and how membership works. Would you like a demo?';
   }
 
   function scrollChat() {
@@ -132,7 +132,7 @@ export function initLogoChatFix() {
     if (messages.querySelector('.from-user')) return;
     var luisoMsgs = messages.querySelectorAll('.from-luiso'); var first = luisoMsgs[0]; for (var gi = 1; gi < luisoMsgs.length; gi++) { if (/^(welcome|hey|hello|hi)\b/i.test((luisoMsgs[gi].textContent || '').trim())) luisoMsgs[gi].remove(); }
     if (first && /^(welcome|hey|hello|hi)\b/i.test((first.textContent || '').trim())) {
-      first.textContent = greeting();
+      first.textContent = greeting(); try { if (!localStorage.getItem('luiso.auth.idToken') && !first.querySelector('.luiso-actions')) demoActions(first); } catch (e) {}
     } else if (!first) {
       var d = document.createElement('div');
       d.className = 'chat-msg from-luiso';
@@ -141,7 +141,11 @@ export function initLogoChatFix() {
     }
   }
 
-  // Keep conversation history for the session.
+  // Landing guest scope: information only. Signed-in members and Bug unlock use boot.js full Luiso. var guestHistory = []; var demoOffered = true; function appendMsg(cls, text) { var d = document.createElement('div'); d.className = 'chat-msg ' + cls; d.textContent = text; messages.appendChild(d); scrollChat(); return d; } function guestActions(msg) { var row = document.createElement('div'); row.className = 'luiso-actions'; [['Log in','login'],['Sign up','login'],['Join waitlist','waitlist']].forEach(function(pair){ var b = document.createElement('button'); b.type = 'button'; b.textContent = pair[0]; b.addEventListener('click', function(){ var close = document.querySelector('.chat-close'); if (close) close.click(); setTimeout(function(){ var target = null; document.querySelectorAll('button,a').forEach(function(el){ if (target) return; var t = (el.textContent || '').trim(); if (pair[1] === 'login' && /log in/i.test(t) && getComputedStyle(el).position === 'fixed') target = el; if (pair[1] === 'waitlist' && /join.*waitlist/i.test(t)) target = el; }); if (target) target.click(); }, 350); }); row.appendChild(b); }); msg.appendChild(row); } function demoActions(msg) { guestActions(msg); var row = msg.querySelector('.luiso-actions'); if (!row) return; var demo = document.createElement('button'); demo.type = 'button'; demo.textContent = 'Show me a demo'; demo.addEventListener('click', runDemo); row.insertBefore(demo, row.firstChild); if (row.children.length > 3) row.removeChild(row.lastChild); } function runDemo() { demoOffered = false; appendMsg('from-luiso', 'Demo \u2014 example only, no real booking or prices. A member might say:'); setTimeout(function(){ appendMsg('from-user', 'Demo request: Saturday in Miami \u2014 yacht in the morning, dinner for two at night, car in between.'); }, 650); setTimeout(function(){ appendMsg('from-luiso', 'Demo options Luiso could bring back:
+\u2022 Morning: private yacht with captain and crew
+\u2022 Evening: a table at a member-favourite restaurant
+\u2022 In between: a car on standby
+Members tap to book inside Luiso \u2014 one conversation, no calls or forms.'); }, 1400); setTimeout(function(){ var m = appendMsg('from-luiso', 'That is what you can do with Luiso: stays, yachts, cars, tables, experiences and services, handled in one conversation for members. Want the real Luiso?'); guestActions(m); saveHistory(); }, 2200); } document.addEventListener('submit', function(e){ if (!form || e.target !== form || !input || !messages) return; var signedIn = false; try { signedIn = !!localStorage.getItem('luiso.auth.idToken'); } catch (err) {} var text = input.value.trim(); if (signedIn || !text || /bug/i.test(text)) return; e.preventDefault(); e.stopPropagation(); input.value = ''; lastUserText = text; appendMsg('from-user', text); guestHistory.push({ role: 'user', content: text }); if (/demo/i.test(text) || (/^(yes|yeah|sure|ok|okay)\b/i.test(text) && demoOffered)) { runDemo(); saveHistory(); return; } var service = /trip|travel|book|reserv|quote|price|cost|availab|yacht|hotel|stay|villa|restaurant|dinner|lunch|table|ticket|flight|itinerary|plan|weekend|visit|miami|guests?|dates?|party|event|car|driver|chef|spa/i.test(text); var info = /what is luiso|what does luiso|what do you do|services|membership|waitlist|log ?in|sign ?up|contact|about luiso/i.test(text); if (service && !info) { var r = appendMsg('from-luiso', 'That is concierge work for members inside Luiso. Here on the landing page I can explain what Luiso is, membership and logging in. Log in, sign up or join the waitlist and Luiso can plan and book for you inside.'); guestActions(r); guestHistory.push({ role: 'assistant', content: r.textContent }); saveHistory(); return; } var typing = appendMsg('from-luiso typing', '\u00b7 \u00b7 \u00b7'); fetch('https://mdwirmjgwa.execute-api.us-east-1.amazonaws.com/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text, history: guestHistory.slice(-12), scope: 'landing-info', context: 'Landing page guest, information only: what Luiso is and does, services overview, membership and waitlist, help logging in or signing up, contact. Do not plan trips, book, quote, check availability or collect trip details. Redirect service requests to log in, sign up or join the waitlist.' }) }).then(function(res){ if (!res.ok) throw new Error('chat'); return res.json(); }).then(function(data){ typing.remove(); var reply = (data && (data.reply || data.message || data.text || data.response || data.answer)) || (typeof data === 'string' ? data : '') || 'Luiso is a private Miami concierge for members: stays, yachts, tables, tickets and local access, arranged for you inside Luiso. Log in, sign up or join the waitlist to get started.'; appendMsg('from-luiso', reply); var offer = appendMsg('from-luiso', 'Would you like a demo of what members can do with Luiso?'); demoActions(offer); demoOffered = true; guestHistory.push({ role: 'assistant', content: reply }); saveHistory(); }).catch(function(){ typing.remove(); var m = appendMsg('from-luiso', 'I could not reach Luiso just now. Please try again, or log in if you are a member.'); guestActions(m); saveHistory(); maybeRetry(); }); }, true); // Keep conversation history for the session.
   try {
     var saved = JSON.parse(sessionStorage.getItem('luiso.chat.session.v2') || '[]');
     if (messages && saved.length && !messages.children.length) {
@@ -211,7 +215,7 @@ export function initLogoChatFix() {
 
   if (panel && window.MutationObserver) {
     new MutationObserver(function () {
-      var open = panel.classList.contains('open');
+      var open = !panel.hidden;
       document.body.style.overflow = open ? 'hidden' : ''; document.body.classList.toggle('luiso-chat-open', open);
       if (open) {
         swapLogos();
@@ -222,14 +226,14 @@ export function initLogoChatFix() {
           setTimeout(function () { input.focus(); }, 350);
         }
       }
-    }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    }).observe(panel, { attributes: true, attributeFilter: ['class', 'hidden'] });
   }
 
   swapLogos();
   tagCircles();
   applyGreeting();
 
-  // Auth sheet / other dynamic UI: keep logos transparent and X buttons circular.
+  function syncOverlay(){ var chatOpen = panel && !panel.hidden; var authOpen = false; document.querySelectorAll('[role="dialog"]').forEach(function(d){ if (d === panel) return; var label = (d.getAttribute('aria-label') || '') + ' ' + (d.className || ''); if (/verify|log in|sign up|auth/i.test(label) && d.getClientRects().length && getComputedStyle(d).visibility !== 'hidden' && getComputedStyle(d).opacity !== '0') authOpen = true; }); document.querySelectorAll('button,a').forEach(function(b){ if (panel && panel.contains(b)) return; var t = (b.textContent || '').trim(); if (/log in|sign up|ask luiso|waitlist/i.test(t) && getComputedStyle(b).position === 'fixed') b.classList.add('luiso-floating-pill'); }); var overlay = !!(chatOpen || authOpen); if (document.body.classList.contains('luiso-overlay-open') !== overlay) document.body.classList.toggle('luiso-overlay-open', overlay); if (document.body.classList.contains('luiso-chat-open') !== !!chatOpen) document.body.classList.toggle('luiso-chat-open', !!chatOpen); document.body.style.overflow = overlay ? 'hidden' : ''; } setInterval(syncOverlay, 400); syncOverlay(); // Auth sheet / other dynamic UI: keep logos transparent and X buttons circular.
   if (window.MutationObserver) {
     var queued = false;
     new MutationObserver(function () {
