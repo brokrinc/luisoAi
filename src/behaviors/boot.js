@@ -384,7 +384,7 @@ export function bootLanding() {
 
         var form = document.getElementById('waitlist-form');
         var input = document.getElementById('waitlist-email');
-        var note = document.getElementById('waitlist-note');
+        var note = document.getElementById('waitlist-note');        if(false) /* duplicate waitlist handler disabled; landingExtras is canonical */
         form.addEventListener('submit', function (event) {
           event.preventDefault();
           var value = input.value.trim();
