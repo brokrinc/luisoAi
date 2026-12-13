@@ -142,7 +142,7 @@ function isValidEmail(value) {
 function validateSignup({ name, email, phone, password }) {
   if (name.trim().length < 2) return 'Please enter your full name.';
   if (!isValidEmail(email)) return 'Please enter a valid email address.';
-  if (!/^\+[1-9]\d{7,14}$/.test(normalizePhone(phone))) {
+  if (phone.trim() && !/^\+[1-9]\d{7,14}$/.test(normalizePhone(phone))) {
     return 'Please enter a valid phone number, including country code (for example +1 305 555 0123).';
   }
   if (password.length < 12) return 'Your password must be at least 12 characters.';
@@ -152,7 +152,7 @@ function validateSignup({ name, email, phone, password }) {
   return '';
 }
 
-const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) => value.length >= 12 }, { label: 'Uppercase letter', test: (value) => /[A-Z]/.test(value) }, { label: 'Lowercase letter', test: (value) => /[a-z]/.test(value) }, { label: 'Number', test: (value) => /\d/.test(value) }, { label: 'Symbol', test: (value) => /[^A-Za-z0-9]/.test(value) }]; function passwordMeetsRequirements(password) { return PASSWORD_REQUIREMENTS.every((requirement) => requirement.test(password)); } function PasswordRequirements({ password }) { return (<ul className="luiso-auth-requirements" aria-label="Password requirements">{PASSWORD_REQUIREMENTS.map((requirement) => { const met = requirement.test(password); return (<li key={requirement.label} className={met ? 'is-met' : ''} aria-label={`${requirement.label}: ${met ? 'met' : 'not met'}`}><span aria-hidden="true">{met ? '✓' : '○'}</span>{requirement.label}</li>); })}</ul>); } function PasswordInput({ id, autoComplete, placeholder, value, onChange }) { const [visible, setVisible] = useState(false); const label = visible ? 'Hide password' : 'Show password'; return (<div className="luiso-auth-password-wrap"><input id={id} name="password" type={visible ? 'text' : 'password'} autoComplete={autoComplete} value={value} onChange={onChange} placeholder={placeholder} /><button type="button" className="luiso-auth-eye" onClick={() => setVisible((current) => !current)} aria-label={label} aria-pressed={visible} title={label}>{visible ? (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" y1="2" x2="22" y2="22" /></svg>) : (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>)}</button></div>); } export default function AuthPanel() {
+const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) => value.length >= 12 }, { label: 'Uppercase letter', test: (value) => /[A-Z]/.test(value) }, { label: 'Lowercase letter', test: (value) => /[a-z]/.test(value) }, { label: 'Number', test: (value) => /\d/.test(value) }, { label: 'Symbol', test: (value) => /[^A-Za-z0-9]/.test(value) }]; function passwordMeetsRequirements(password) { return PASSWORD_REQUIREMENTS.every((requirement) => requirement.test(password)); } function PasswordRequirements({ password }) { return (<ul className="luiso-auth-requirements" aria-label="Password requirements">{PASSWORD_REQUIREMENTS.map((requirement) => { const met = requirement.test(password); return (<li key={requirement.label} className={met ? 'is-met' : ''} aria-label={`${requirement.label}: ${met ? 'met' : 'not met'}`}><span aria-hidden="true">{met ? '✓' : '○'}</span>{requirement.label}</li>); })}</ul>); } function PasswordInput({ id, autoComplete, placeholder, value, onChange }) { const [visible, setVisible] = useState(false); const label = visible ? 'Hide password' : 'Show password'; return (<div className="luiso-auth-password-wrap"><input id={id} name="password" type={visible ? 'text' : 'password'} autoComplete={autoComplete} value={value} onChange={onChange} placeholder={placeholder} /><button type="button" className="luiso-auth-eye" onClick={() => setVisible((current) => !current)} aria-label={label} aria-pressed={visible} title={label}>{visible ? (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" y1="2" x2="22" y2="22" /></svg>) : (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>)}</button></div>); } /* Delivery copy follows the API's actual medium/destination. */ function parseDelivery(data) {   const delivery = data?.delivery || {};   const medium = String(data?.verificationMedium || delivery.medium || delivery.DeliveryMedium || '').toUpperCase();   const destination = data?.maskedDestination || delivery.destination || delivery.Destination || '';   return { medium, destination: typeof destination === 'string' ? destination : '' }; } function deliverySentence(delivery, lead) {   if (delivery?.medium === 'SMS') {     return `${lead} by text message${delivery.destination ? ` to ${delivery.destination}` : ''}.`;   }   return `${lead} to your email${delivery?.destination ? ` (${delivery.destination})` : ''}.`; } export default function AuthPanel() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState('login');
   const [profile, setProfile] = useState(null);
@@ -161,11 +161,11 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
   const [phone, setPhone] = useState('');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(''); const [newPassword, setNewPassword] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
-  const [resendIn, setResendIn] = useState(0);
+  const [resendIn, setResendIn] = useState(0);  const [verificationDelivery, setVerificationDelivery] = useState(null);
 
   useEffect(() => {
     if (resendIn <= 0) return undefined;
@@ -250,7 +250,7 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
         name: name.trim(),
         password,
       });
-      const delivery = findValue(data, ['maskedDelivery', 'delivery', 'destination', 'maskedDestination']);
+      const delivery = parseDelivery(data);      setVerificationDelivery(delivery);
       setEmail(cleanEmail);
       setIdentifier(cleanEmail);
       setPassword('');
@@ -258,8 +258,8 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
       setResendIn(RESEND_SECONDS);
       setNotice(
         delivery
-          ? `We sent a verification code to ${delivery}. Enter it below to confirm your account.`
-          : 'We sent a verification code to your email. Enter it below to confirm your account.',
+          ? `${deliverySentence(delivery, 'We sent a verification code')} Enter it below to confirm your account.` : ''
+          ,
       );
     } catch (err) {
       setError(err.message || 'We could not create your account. Please try again.');
@@ -308,9 +308,9 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
     setError('');
     setNotice('');
     try {
-      await postAuth('/auth/confirm', { email: cleanEmail, resend: true });
+      const data = await postAuth('/auth/confirm', { email: cleanEmail, resend: true }); const delivery = parseDelivery(data); setVerificationDelivery(delivery);
       setResendIn(RESEND_SECONDS);
-      setNotice('A new verification code is on its way to your email.');
+      setNotice(deliverySentence(delivery, 'A new verification code is on its way'));
     } catch (err) {
       setError(err.message || 'We could not resend the code. Please try again.');
     } finally {
@@ -318,11 +318,11 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
     }
   }
 
-  async function handleLogin(event) {
+  async function requestResetCode(cleanEmail) { const data = await postAuth('/auth/forgot', { email: cleanEmail }); const delivery = parseDelivery(data); setVerificationDelivery(delivery); setResendIn(RESEND_SECONDS); return data; } async function handleForgot(event) { event.preventDefault(); const cleanEmail = email.trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) { setError('Please enter a valid email address.'); return; } setBusy(true); setError(''); setNotice(''); try { await requestResetCode(cleanEmail); setEmail(cleanEmail); setIdentifier(cleanEmail); setCode(''); setNewPassword(''); setMode('reset'); setNotice('If an account exists for that email, a password reset code is on its way. Enter it below with a new password.'); } catch (err) { setError(err.message || 'We could not send a reset code. Please try again.'); } finally { setBusy(false); } } async function handleResendReset() { const cleanEmail = email.trim().toLowerCase(); if (!cleanEmail || resendIn > 0) return; setBusy(true); setError(''); setNotice(''); try { await requestResetCode(cleanEmail); setNotice('If an account exists for that email, a new password reset code is on its way.'); } catch (err) { setError(err.message || 'We could not send a new reset code. Please try again.'); } finally { setBusy(false); } } async function handleReset(event) { event.preventDefault(); const cleanEmail = email.trim().toLowerCase(); const cleanCode = code.replace(/\D/g, ''); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) { setError('Please enter a valid email address.'); return; } if (cleanCode.length !== 6) { setError('Enter the 6-digit code from your email.'); return; } if (!PASSWORD_REQUIREMENTS.every((requirement) => requirement.test(newPassword))) { setError('Your new password does not meet all the requirements below.'); return; } setBusy(true); setError(''); setNotice(''); try { await postAuth('/auth/reset', { email: cleanEmail, code: cleanCode, password: newPassword }); setIdentifier(cleanEmail); setPassword(''); setNewPassword(''); setCode(''); setMode('login'); setNotice('Your password has been reset. Log in with your new password.'); } catch (err) { setError(err.message || 'We could not reset your password. Please try again.'); } finally { setBusy(false); } } async function handleLogin(event) {
     event.preventDefault();
     const cleanIdentifier = identifier.trim();
     if (!cleanIdentifier) {
-      setError('Please enter your email or phone number.');
+      setError('Please enter your email address.');
       return;
     }
     if (cleanIdentifier.includes('@') && !isValidEmail(cleanIdentifier)) {
@@ -402,14 +402,14 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
             <h2 className="luiso-auth-title">
               {mode === 'signup' && 'Create your account'}
               {mode === 'login' && 'Welcome back'}
-              {mode === 'confirm' && 'Verify your account'}
+              {mode === 'confirm' && 'Verify your account'} {mode === 'forgot' && 'Forgot your password?'} {mode === 'reset' && 'Reset your password'}
               {mode === 'profile' && 'Your Luiso profile'}
             </h2>
             <p className="luiso-auth-subtitle">
               {mode === 'signup' && 'One account for stays, tables, yachts, and every Miami plan in between.'}
               {mode === 'login' && 'Log in to pick up right where you left off.'}
-              {mode === 'confirm' && 'Enter the verification code we sent to your email.'}
-              {mode === 'profile' && 'You are signed in for this browser session.'}
+              {mode === 'confirm' && deliverySentence(verificationDelivery, 'Enter the verification code we sent')}
+              {mode === 'forgot' && 'Enter your email and we will send you a reset code.'} {mode === 'reset' && deliverySentence(verificationDelivery, 'Enter the reset code we sent')} {mode === 'profile' && 'You are signed in for this browser session.'}
             </p>
 
             {(mode === 'login' || mode === 'signup') && (
@@ -432,7 +432,7 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
                 <input id="luiso-auth-name" name="name" type="text" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" />
                 <label htmlFor="luiso-auth-email">Email</label>
                 <input id="luiso-auth-email" name="email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
-                <label htmlFor="luiso-auth-phone">Phone</label>
+                <label htmlFor="luiso-auth-phone">Phone (optional)</label>
                 <input id="luiso-auth-phone" name="phone" type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+1 305 555 0123" />
                 <label htmlFor="luiso-auth-password">Password</label>
                 <PasswordInput id="luiso-auth-password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Create a password" />
@@ -458,16 +458,16 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
 
             {mode === 'login' && (
               <form className="luiso-auth-form" onSubmit={handleLogin} noValidate>
-                <label htmlFor="luiso-auth-identifier">Email or phone</label>
+                <label htmlFor="luiso-auth-identifier">Email</label>
                 <input id="luiso-auth-identifier" name="identifier" type="text" autoComplete="username" value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="you@example.com" />
                 <label htmlFor="luiso-auth-login-password">Password</label>
                 <PasswordInput id="luiso-auth-login-password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Your password" />
                 <button type="submit" className="luiso-auth-primary" disabled={busy}>{busy ? 'Logging in\u2026' : 'Log in'}</button>
-                <button type="button" className="luiso-auth-link" onClick={() => switchMode('confirm')}>Need to confirm your account?</button>
+                <button type="button" className="luiso-auth-link" onClick={() => switchMode('confirm')}>Need to confirm your account?</button> <button type="button" className="luiso-auth-link" onClick={() => { setEmail(identifier.trim().toLowerCase()); switchMode('forgot'); }}>Forgot password?</button>
               </form>
             )}
 
-            {mode === 'profile' && profile && (
+            {mode === 'forgot' && (<form className="luiso-auth-form" onSubmit={handleForgot} noValidate><div className="luiso-auth-field"><label htmlFor="luiso-auth-forgot-email">Email</label><input id="luiso-auth-forgot-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required /></div><button type="submit" className="luiso-auth-primary" disabled={busy}>{busy ? 'Sending code...' : 'Send reset code'}</button><button type="button" className="luiso-auth-link" onClick={() => switchMode('login')}>Back to login</button></form>)} {mode === 'reset' && (<form className="luiso-auth-form" onSubmit={handleReset} noValidate><div className="luiso-auth-field"><label htmlFor="luiso-auth-reset-email">Email</label><input id="luiso-auth-reset-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required /></div><div className="luiso-auth-field"><label htmlFor="luiso-auth-reset-code">Reset code</label><input id="luiso-auth-reset-code" type="text" inputMode="numeric" autoComplete="one-time-code" placeholder="123456" maxLength={6} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} required /></div><div className="luiso-auth-field"><label htmlFor="luiso-auth-new-password">New password</label><PasswordInput id="luiso-auth-new-password" autoComplete="new-password" placeholder="Create a strong password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /><ul className="luiso-auth-checklist" aria-live="polite">{PASSWORD_REQUIREMENTS.map((requirement) => { const met = requirement.test(newPassword); return (<li key={requirement.label} className={met ? 'is-met' : ''}><span aria-hidden="true">{met ? '✓' : '○'}</span>{requirement.label}</li>); })}</ul></div><button type="submit" className="luiso-auth-primary" disabled={busy}>{busy ? 'Resetting password...' : 'Reset password'}</button><button type="button" className="luiso-auth-link" onClick={handleResendReset} disabled={busy || resendIn > 0}>{resendIn > 0 ? `Resend code in ${resendIn}s` : 'Resend code'}</button><button type="button" className="luiso-auth-link" onClick={() => switchMode('login')}>Back to login</button></form>)} {mode === 'profile' && profile && (
               <div className="luiso-auth-profile">
                 <div className="luiso-auth-avatar" aria-hidden="true">{displayName.charAt(0).toUpperCase()}</div>
                 <h3>{displayName}</h3>
