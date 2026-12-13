@@ -1,3 +1,15 @@
+// Repair duplicate waitlist handler: older logo fix claims form before referral flow.
+const __wlRepair = setInterval(() => {
+  const form = document.querySelector('form[data-luiso-wait], form');
+  const counter = document.querySelector('.luiso-wait-counter');
+  if (form && counter && typeof window.initLandingExtras === 'function' && !window.__wlRepaired) {
+    window.__wlRepaired = 1; clearInterval(__wlRepair);
+    const clone = form.cloneNode(true); delete clone.dataset.luisoWait;
+    form.replaceWith(clone); counter.remove();
+    try { window.initLandingExtras(); } catch (e) {}
+  }
+}, 250);
+setTimeout(() => clearInterval(__wlRepair), 12000);
 // Luiso More side-slide menu, footer, language and privacy choices.
 // Social links: Luis-provided only. Add future links here; empty = hidden.
 export const SOCIAL_LINKS = {
