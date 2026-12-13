@@ -141,12 +141,12 @@ export function initMoreMenu(){
     <p><strong>Where does Luiso work?</strong><br>Miami is home base; the network is global.</p>
     <p><strong>How do I reach a person?</strong><br>Email <a href="mailto:hello@luiso.ai" style="color:#eee">hello@luiso.ai</a>.</p></div>
     <div class="luiso-info-sec" id="privacy"><h2>Privacy</h2>
-    <p>Luiso collects the minimum needed to run the waitlist and concierge: contact details you give us, your waitlist preferences and referral activity, and messages you send us.</p>
+    <p>Luiso Inc collects the minimum needed to run the waitlist and concierge: contact details you give us, your waitlist preferences and referral activity, and messages you send us.</p>
     <p>Your data belongs to you and to Luiso as its custodian. We do not sell your data, share it for advertising, or use it to train models. We use service providers (such as email and cloud hosting) only to operate Luiso.</p>
     <p>The site uses local storage for preferences such as language and privacy choices. Waitlist email includes an unsubscribe link.</p>
     <p>To access, export or delete your data, email <a href="mailto:hello@luiso.ai" style="color:#eee">hello@luiso.ai</a>.</p></div>
     <div class="luiso-info-sec" id="privacy-choices"><h2>Your Privacy Choices</h2>
-    <p>Use the controls in the footer link “Your Privacy Choices” to set cookie, analytics and marketing-email preferences on this device. Account-level choices apply in the app, and every marketing email carries an unsubscribe link.</p></div>`;
+    <p>Luiso Inc respects your privacy choices. Use the controls in the footer link “Your Privacy Choices” to set cookie, analytics and marketing-email preferences on this device. Account-level choices apply in the app, and every marketing email carries an unsubscribe link.</p></div>`;
     terms.parentNode.insertBefore(sec,terms);
   }
 
@@ -236,7 +236,7 @@ export function initMoreMenu(){
     footer.innerHTML=`<div class="luiso-footer2">
     <button class="luiso-lang" type="button">${svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/>')}<span class="luiso-lang-label">${langLabel()}</span></button>
     <div class="luiso-socials">${socialEntries().map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="${k}">${svg(ICONS[k]||dot)}</a>`).join('')}</div>
-    <div>© 2026 Brokr Inc</div>
+    <div>© 2026 Luiso Inc</div>
     <div class="luiso-legal"><button data-foot="privacy">Privacy</button><span>·</span><button data-foot="terms">Terms</button><span>·</span><button data-foot="choices">Your Privacy Choices</button></div></div>`;
     footer.querySelector('.luiso-lang').addEventListener('click',openLanguage);
     footer.addEventListener('click',e=>{const b=e.target.closest('[data-foot]'); if(!b) return;
