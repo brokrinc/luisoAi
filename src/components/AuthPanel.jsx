@@ -161,7 +161,7 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
   const [phone, setPhone] = useState('');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(''); const [newPassword, setNewPassword] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -318,7 +318,7 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
     }
   }
 
-  async function handleLogin(event) {
+  async function requestResetCode(cleanEmail) { const data = await postAuth('/auth/forgot', { email: cleanEmail }); const delivery = parseDelivery(data); setVerificationDelivery(delivery); setResendIn(RESEND_SECONDS); return data; } async function handleForgot(event) { event.preventDefault(); const cleanEmail = email.trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) { setError('Please enter a valid email address.'); return; } setBusy(true); setError(''); setNotice(''); try { await requestResetCode(cleanEmail); setEmail(cleanEmail); setIdentifier(cleanEmail); setCode(''); setNewPassword(''); setMode('reset'); setNotice('If an account exists for that email, a password reset code is on its way. Enter it below with a new password.'); } catch (err) { setError(err.message || 'We could not send a reset code. Please try again.'); } finally { setBusy(false); } } async function handleResendReset() { const cleanEmail = email.trim().toLowerCase(); if (!cleanEmail || resendIn > 0) return; setBusy(true); setError(''); setNotice(''); try { await requestResetCode(cleanEmail); setNotice('If an account exists for that email, a new password reset code is on its way.'); } catch (err) { setError(err.message || 'We could not send a new reset code. Please try again.'); } finally { setBusy(false); } } async function handleReset(event) { event.preventDefault(); const cleanEmail = email.trim().toLowerCase(); const cleanCode = code.replace(/\D/g, ''); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) { setError('Please enter a valid email address.'); return; } if (cleanCode.length !== 6) { setError('Enter the 6-digit code from your email.'); return; } if (!PASSWORD_REQUIREMENTS.every((requirement) => requirement.test(newPassword))) { setError('Your new password does not meet all the requirements below.'); return; } setBusy(true); setError(''); setNotice(''); try { await postAuth('/auth/reset', { email: cleanEmail, code: cleanCode, password: newPassword }); setIdentifier(cleanEmail); setPassword(''); setNewPassword(''); setCode(''); setMode('login'); setNotice('Your password has been reset. Log in with your new password.'); } catch (err) { setError(err.message || 'We could not reset your password. Please try again.'); } finally { setBusy(false); } } async function handleLogin(event) {
     event.preventDefault();
     const cleanIdentifier = identifier.trim();
     if (!cleanIdentifier) {
@@ -402,14 +402,14 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
             <h2 className="luiso-auth-title">
               {mode === 'signup' && 'Create your account'}
               {mode === 'login' && 'Welcome back'}
-              {mode === 'confirm' && 'Verify your account'}
+              {mode === 'confirm' && 'Verify your account'} {mode === 'forgot' && 'Forgot your password?'} {mode === 'reset' && 'Reset your password'}
               {mode === 'profile' && 'Your Luiso profile'}
             </h2>
             <p className="luiso-auth-subtitle">
               {mode === 'signup' && 'One account for stays, tables, yachts, and every Miami plan in between.'}
               {mode === 'login' && 'Log in to pick up right where you left off.'}
               {mode === 'confirm' && deliverySentence(verificationDelivery, 'Enter the verification code we sent')}
-              {mode === 'profile' && 'You are signed in for this browser session.'}
+              {mode === 'forgot' && 'Enter your email and we will send you a reset code.'} {mode === 'reset' && deliverySentence(verificationDelivery, 'Enter the reset code we sent')} {mode === 'profile' && 'You are signed in for this browser session.'}
             </p>
 
             {(mode === 'login' || mode === 'signup') && (
@@ -463,11 +463,11 @@ const PASSWORD_REQUIREMENTS = [{ label: 'At least 12 characters', test: (value) 
                 <label htmlFor="luiso-auth-login-password">Password</label>
                 <PasswordInput id="luiso-auth-login-password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Your password" />
                 <button type="submit" className="luiso-auth-primary" disabled={busy}>{busy ? 'Logging in\u2026' : 'Log in'}</button>
-                <button type="button" className="luiso-auth-link" onClick={() => switchMode('confirm')}>Need to confirm your account?</button>
+                <button type="button" className="luiso-auth-link" onClick={() => switchMode('confirm')}>Need to confirm your account?</button> <button type="button" className="luiso-auth-link" onClick={() => { setEmail(identifier.trim().toLowerCase()); switchMode('forgot'); }}>Forgot password?</button>
               </form>
             )}
 
-            {mode === 'profile' && profile && (
+            {mode === 'forgot' && (<form className="luiso-auth-form" onSubmit={handleForgot} noValidate><div className="luiso-auth-field"><label htmlFor="luiso-auth-forgot-email">Email</label><input id="luiso-auth-forgot-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required /></div><button type="submit" className="luiso-auth-primary" disabled={busy}>{busy ? 'Sending code...' : 'Send reset code'}</button><button type="button" className="luiso-auth-link" onClick={() => switchMode('login')}>Back to login</button></form>)} {mode === 'reset' && (<form className="luiso-auth-form" onSubmit={handleReset} noValidate><div className="luiso-auth-field"><label htmlFor="luiso-auth-reset-email">Email</label><input id="luiso-auth-reset-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required /></div><div className="luiso-auth-field"><label htmlFor="luiso-auth-reset-code">Reset code</label><input id="luiso-auth-reset-code" type="text" inputMode="numeric" autoComplete="one-time-code" placeholder="123456" maxLength={6} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} required /></div><div className="luiso-auth-field"><label htmlFor="luiso-auth-new-password">New password</label><PasswordInput id="luiso-auth-new-password" autoComplete="new-password" placeholder="Create a strong password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /><ul className="luiso-auth-checklist" aria-live="polite">{PASSWORD_REQUIREMENTS.map((requirement) => { const met = requirement.test(newPassword); return (<li key={requirement.label} className={met ? 'is-met' : ''}><span aria-hidden="true">{met ? '✓' : '○'}</span>{requirement.label}</li>); })}</ul></div><button type="submit" className="luiso-auth-primary" disabled={busy}>{busy ? 'Resetting password...' : 'Reset password'}</button><button type="button" className="luiso-auth-link" onClick={handleResendReset} disabled={busy || resendIn > 0}>{resendIn > 0 ? `Resend code in ${resendIn}s` : 'Resend code'}</button><button type="button" className="luiso-auth-link" onClick={() => switchMode('login')}>Back to login</button></form>)} {mode === 'profile' && profile && (
               <div className="luiso-auth-profile">
                 <div className="luiso-auth-avatar" aria-hidden="true">{displayName.charAt(0).toUpperCase()}</div>
                 <h3>{displayName}</h3>
