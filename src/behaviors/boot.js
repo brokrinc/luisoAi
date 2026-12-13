@@ -6197,7 +6197,7 @@ export function bootLanding() {
             fetch('https://mdwirmjgwa.execute-api.us-east-1.amazonaws.com/chat', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ message: trimmed, history: chatHistory })
+              body: JSON.stringify({ message: trimmed, history: chatHistory, scope: (localStorage.getItem('luiso.auth.idToken') ? 'member' : 'landing-info') })
             }).then(function (response) {
               if (!response.ok) {
                 throw new Error('Luiso brain API ' + response.status);
