@@ -48,7 +48,7 @@ electricCanvas.height = SIZE;
 const colourCtx = colourCanvas.getContext('2d');
 const electricCtx = electricCanvas.getContext('2d');
 function settle() {
-base.style.visibility = 'hidden'; if (glow) glow.style.visibility = 'hidden'; colourCanvas.style.animation = 'none'; electricCanvas.style.animation = 'none'; if (pixels) { const out = colourCtx.createImageData(SIZE, SIZE); for (const pixel of pixels) { const offset = (pixel.y * SIZE + pixel.x) * 4; out.data[offset] = 246; out.data[offset + 1] = 246; out.data[offset + 2] = 248; out.data[offset + 3] = pixel.alpha; } colourCtx.putImageData(out, 0, 0); setTimeout(() => { colourCanvas.style.opacity = '1'; }, 0); } else { base.style.visibility = 'visible'; base.style.opacity = '1'; }
+base.style.visibility = 'hidden'; if (glow) glow.style.visibility = 'hidden'; colourCanvas.style.animation = 'none'; electricCanvas.style.animation = 'none'; if (pixels) { const out = colourCtx.createImageData(SIZE, SIZE); for (const pixel of pixels) { const offset = pixel.offset; out.data[offset] = 246; out.data[offset + 1] = 246; out.data[offset + 2] = 248; out.data[offset + 3] = pixel.alpha; } colourCtx.putImageData(out, 0, 0); setTimeout(() => { colourCanvas.style.opacity = '1'; }, 0); } else { base.style.visibility = 'visible'; base.style.opacity = '1'; }
 if (glow) glow.style.opacity = '0.32';
 colourCanvas.style.opacity = '0';
 electricCanvas.style.opacity = '0';
