@@ -140,7 +140,7 @@ stage.setAttribute('role', 'button');
 stage.setAttribute('tabindex', '0');
 stage.setAttribute('aria-label', 'Replay Luiso logo colour animation');
 stage.setAttribute('title', 'Tap to replay');
-stage.addEventListener('click', onTap);
+stage.querySelectorAll('*').forEach((element) => { element.style.pointerEvents = 'none'; }); stage.addEventListener('pointerdown', onTap, true); stage.addEventListener('click', onTap, true);
 stage.addEventListener('keydown', onKey);
 base.style.opacity = '0.3';
 const image = new Image();
@@ -159,7 +159,7 @@ return () => {
 disposed = true;
 cancelAnimationFrame(raf);
 if (observer) observer.disconnect();
-stage.removeEventListener('click', onTap);
+stage.removeEventListener('pointerdown', onTap, true); stage.removeEventListener('click', onTap, true);
 stage.removeEventListener('keydown', onKey);
 };
 }
