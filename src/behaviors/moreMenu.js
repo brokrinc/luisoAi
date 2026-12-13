@@ -1,8 +1,8 @@
 // Attach to every email form; fix drawer logo size inline
-setInterval(()=>{const img=document.querySelector('.luiso-drawer .brand img');if(img){img.style.setProperty('width','38px','important');img.style.setProperty('height','38px','important');img.style.setProperty('max-width','38px','important');}},400);
+setInterval(()=>{const img=document.querySelector('.luiso-drawer .brand img');if(img){img.style.setProperty('width','52px','important');img.style.setProperty('height','52px','important');img.style.setProperty('max-width','52px','important');}},400);
 setInterval(()=>{
  document.querySelectorAll('form').forEach(form=>{
-  if(form.dataset.wlCapture2||!form.querySelector('input[type="email"]'))return; form.dataset.wlCapture2='1';
+  if(true)return; // duplicate waitlist handler disabled; landingExtras is canonical form.dataset.wlCapture2='1';
   form.addEventListener('submit',async e=>{
    const email=form.querySelector('input[type="email"]').value.trim(); if(!email.includes('@'))return;
    e.preventDefault(); e.stopImmediatePropagation();
@@ -30,7 +30,7 @@ setInterval(()=>{
 },400);
 // Waitlist capture handler + visual fixes
 const __wlStyle=document.createElement('style');__wlStyle.textContent='.luiso-drawer .brand img{width:38px!important;height:38px!important;max-width:38px!important}body.luiso-drawer-open .luiso-menu-bar{opacity:0;pointer-events:none}.luiso-menu-bar{max-height:76px}.luiso-more-icon{width:30px!important;height:30px!important}';document.head.appendChild(__wlStyle);
-const __wlAttach=setInterval(()=>{
+const __wlAttach=setInterval(()=>{return; // duplicate waitlist handler disabled; landingExtras is canonical
  const form=[...document.querySelectorAll('form')].find(f=>f.querySelector('input[type="email"]'));
  if(!form||form.dataset.wlCapture) return; form.dataset.wlCapture='1'; clearInterval(__wlAttach);
  form.addEventListener('submit',async e=>{
@@ -73,7 +73,7 @@ export const SOCIAL_LINKS = {
   snapchat: 'https://snapchat.com/t/q4fQNA5y',
   facebook: 'https://www.facebook.com/ai.luiso',
   threads: 'https://www.threads.com/@luiso.ai',
-  linkedin: ''
+  linkedin: 'https://www.linkedin.com/company/luisoai/'
 };
 const LANGS = [['en-US','English (US)'],['es','Español'],['pt','Português'],['fr','Français'],['it','Italiano'],['de','Deutsch']];
 const ICONS = {
@@ -129,7 +129,7 @@ export function initMoreMenu(){
   .luiso-info-sec{padding:56px 24px;font-family:Jost,system-ui,sans-serif;color:#ddd}
   .luiso-info-sec h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:500;color:#f2f2f2}
   .luiso-info-sec p,.luiso-info-sec li{font-weight:300;line-height:1.6;color:#c8c8c8}
-  `; document.head.appendChild(style);
+  body,[data-luiso-landing]{padding-bottom:calc(108px + env(safe-area-inset-bottom))!important}.luiso-menu-bar{height:68px!important;min-height:68px!important;max-height:68px!important;box-sizing:border-box!important;padding:6px 20px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;align-items:center!important}.luiso-menu-item{padding:2px 4px!important;gap:2px!important;min-height:0!important;align-items:center!important}.luiso-menu-item svg{width:24px!important;height:24px!important}.luiso-menu-bar img{width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;margin:0 auto!important;object-fit:contain!important}.luiso-drawer{width:min(84vw,360px)!important}.luiso-drawer .brand{align-items:center!important}.luiso-drawer .brand img,.luiso-drawer .brand>img{width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;object-fit:contain!important;flex:0 0 52px!important}.luiso-row{align-items:center!important}.luiso-guide-btn,#guide-open{scroll-margin-bottom:calc(108px + env(safe-area-inset-bottom))!important}.luiso-socials{flex-wrap:wrap!important;gap:10px!important;max-width:100%!important}.luiso-socials a{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:50%!important}@media (max-width:480px){.luiso-socials{gap:6px!important}.luiso-socials a{width:36px!important;height:36px!important;flex-basis:36px!important}}`; document.head.appendChild(style);
 
   // FAQ + Privacy + Choices sections (real, reachable)
   const terms=document.querySelector('#terms');
