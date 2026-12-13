@@ -132,11 +132,11 @@ export function initLogoChatFix() {
     if (messages.querySelector('.from-user')) return;
     var luisoMsgs = messages.querySelectorAll('.from-luiso'); var first = luisoMsgs[0]; for (var gi = 1; gi < luisoMsgs.length; gi++) { if (/^(welcome|hey|hello|hi)\b/i.test((luisoMsgs[gi].textContent || '').trim())) luisoMsgs[gi].remove(); }
     if (first && /^(welcome|hey|hello|hi)\b/i.test((first.textContent || '').trim())) {
-      first.textContent = greeting(); try { if (!localStorage.getItem('luiso.auth.idToken') && !first.querySelector('.luiso-actions')) demoActions(first); } catch (e) {}
+      first.textContent = greeting(); try { if (!localStorage.getItem('luiso.auth.idToken') && !first.querySelector('.luiso-actions')) window.__luisoDemoActions && window.__luisoDemoActions(first); } catch (e) {}
     } else if (!first) {
       var d = document.createElement('div');
       d.className = 'chat-msg from-luiso';
-      d.textContent = greeting(); try { if (!localStorage.getItem('luiso.auth.idToken')) demoActions(d); } catch (e) {}
+      d.textContent = greeting(); try { if (!localStorage.getItem('luiso.auth.idToken')) window.__luisoDemoActions && window.__luisoDemoActions(d); } catch (e) {}
       messages.appendChild(d);
     }
   }
