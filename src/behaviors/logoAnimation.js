@@ -29,7 +29,7 @@ Math.round(from[2] + (next[2] - from[2]) * mix),
 export function bootLogoAnimation() {
 const stage = document.querySelector('.hero .logo-stage');
 if (!stage) return () => {};
-const base = stage.querySelector('.logo-base');
+const base = stage.querySelector('#logo-base, .logo-base'); document.querySelectorAll('img[src*="E4E2FB4C"]').forEach((img) => { img.style.mixBlendMode = 'screen'; });
 const colourCanvas = stage.querySelector('.logo-color');
 const electricCanvas = stage.querySelector('.logo-electric');
 const glow = stage.querySelector('.logo-glow');
@@ -66,7 +66,7 @@ const list = [];
 for (let y = 0; y < SIZE; y += 1) {
 for (let x = 0; x < SIZE; x += 1) {
 const offset = (y * SIZE + x) * 4;
-const alpha = data[offset + 3];
+const luminance = Math.max(data[offset], data[offset + 1], data[offset + 2]); const alpha = Math.min(255, Math.round(luminance * (data[offset + 3] / 255) * 1.25));
 if (alpha < 14) continue;
 const nx = x / SIZE;
 const ny = y / SIZE;
@@ -91,8 +91,8 @@ const time = elapsed / 1000;
 for (const pixel of pixels) {
 const reveal = smoothstep((front - pixel.distance + 0.08) / 0.16);
 if (reveal <= 0 && colourAlpha <= 0) continue;
-const colour = colourAt(pixel.flow * 1.9 - time * 0.62);
-const alpha = Math.round(pixel.alpha * colourAlpha * Math.max(reveal, 0.16));
+const colour = colourAt(pixel.flow * 1.35 - time * 0.85);
+const alpha = Math.round(pixel.alpha * colourAlpha * Math.max(reveal, 0.38));
 colourData[pixel.offset] = colour[0];
 colourData[pixel.offset + 1] = colour[1];
 colourData[pixel.offset + 2] = colour[2];
@@ -108,7 +108,7 @@ electricData[pixel.offset + 3] = Math.round(pixel.alpha * band * flicker);
 }
 colourCtx.putImageData(colourImage, 0, 0);
 electricCtx.putImageData(electricImage, 0, 0);
-base.style.opacity = String(0.3 + progress * 0.7);
+base.style.opacity = String(0.15 + progress * 0.85);
 if (glow) glow.style.opacity = String(0.12 + Math.sin(progress * Math.PI) * 0.42 + progress * 0.2);
 colourCanvas.style.opacity = '1';
 electricCanvas.style.opacity = '1';
@@ -149,8 +149,8 @@ if (disposed || !prepare(image)) { settle(); return; }
 if ('IntersectionObserver' in window) {
 observer = new IntersectionObserver((entries) => {
 if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); play(); }
-}, { threshold: 0.35 });
-observer.observe(stage);
+}, { threshold: 0.05 });
+observer.observe(stage); setTimeout(() => { const rect = stage.getBoundingClientRect(); if (!disposed && colourCanvas.style.opacity !== '1' && rect.bottom > 0 && rect.top < window.innerHeight) play(); }, 900);
 } else play();
 };
 image.onerror = settle;
