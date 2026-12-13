@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import markup from "../content/markup.html?raw";
 import { bootLanding } from "../behaviors/boot";
-import { initLogoChatFix } from "../behaviors/logoChatFix";
+import { initLogoChatFix } from "../behaviors/logoChatFix"; import { initLandingExtras } from "../behaviors/landingExtras";
 import AuthPanel from "../components/AuthPanel";
 
 export default function LandingPage() {
@@ -11,7 +11,7 @@ export default function LandingPage() {
     if (!host) return undefined;
     host.innerHTML = markup;
     bootLanding();
-    initLogoChatFix();
+    initLogoChatFix(); initLandingExtras();
     return () => {
       delete document.documentElement.dataset.luisoBooted;
       host.innerHTML = "";
