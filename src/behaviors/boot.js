@@ -6124,6 +6124,8 @@ export function bootLanding() {
           askNext(prefix);
         }
 
+ var chatHistory = [];
+
         function ask(question) {
           var trimmed = question.trim();
           if (!trimmed) return;
@@ -6184,7 +6186,32 @@ export function bootLanding() {
             typing.remove();
             var reply = answer(trimmed);
             /* Only the joining answer gets the Join waitlist button. */
-            addMessage(reply, 'from-luiso', reply === JOIN);
+            typing = addMessage('\u00B7 \u00B7 \u00B7', 'from-luiso typing');
+            typing.setAttribute('aria-hidden', 'true');
+            var showReply = function (replyText, withJoinAction) {
+              typing.remove();
+              chatHistory.push({ role: 'user', content: trimmed });
+              chatHistory.push({ role: 'assistant', content: replyText });
+              addMessage(replyText, 'from-luiso', withJoinAction);
+            };
+            fetch('https://mdwirmjgwa.execute-api.us-east-1.amazonaws.com/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ message: trimmed, history: chatHistory })
+            }).then(function (response) {
+              if (!response.ok) {
+                throw new Error('Luiso brain API ' + response.status);
+              }
+              return response.json();
+            }).then(function (data) {
+              var liveReply = typeof data === 'string' ? data : data && (data.reply || data.message || data.response || data.text || data.answer || data.content || data.output);
+              if (!liveReply) {
+                throw new Error('Empty reply from Luiso brain API');
+              }
+              showReply(String(liveReply), false);
+            }).catch(function () {
+              showReply(reply, reply === JOIN);
+            });
           }, reduceMotion ? 0 : 500);
         }
 
