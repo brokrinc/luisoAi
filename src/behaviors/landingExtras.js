@@ -274,10 +274,10 @@ export function initLandingExtras() {
       }).catch(function () {});
     }
     function done() {
-      box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' + referralHtml(); bindReferral(box);
+      box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' + referralHtml() + referralHtml(); bindReferral(box);
     }
     function step1() {
-      box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' +
+      box.innerHTML = '<p class="luiso-wait-done">You are on the list.</p>' + referralHtml() +
         '<p>Quick optional questions. Are you mainly:</p>' +
         '<div class="luiso-wait-chips"></div>' +
         '<div class="luiso-wait-row"><button type="button" class="luiso-wait-skip">Skip</button></div>';
@@ -289,7 +289,7 @@ export function initLandingExtras() {
         b.onclick = function () { answers.role = v.toLowerCase(); step2(); };
         chips.appendChild(b);
       });
-      box.querySelector('.luiso-wait-skip').onclick = done;
+      bindReferral(box); box.querySelector('.luiso-wait-skip').onclick = done;
     }
     function step2() {
       box.innerHTML = '<p>Which city are you based in?</p>' +
