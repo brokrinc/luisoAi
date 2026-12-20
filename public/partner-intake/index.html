@@ -204,6 +204,7 @@ var sending=false,sendError='',startedAt=new Date().toISOString();
 var INTAKE_ENDPOINT='https://mdwirmjgwa.execute-api.us-east-1.amazonaws.com/partner-intake';
 function nameOf(id){var t=TYPES.filter(function(x){return x.id===id})[0];return t?t.name:''}
 function typeNames(){return types.map(nameOf).join(', ')}
+function hasLuisoHistory(){var h=V.luiso_history||[];return h.indexOf("We've done business")>-1||h.indexOf("I've received a service")>-1}
 /* Answers are kept per offering, so a club and a yacht never overwrite each other. */
 function own(fields,tid){return fields.map(function(f){
  return f.two?{two:own(f.two,tid)}:Object.assign({},f,{k:tid+'_'+f.k,tid:tid});
@@ -231,9 +232,9 @@ function steps(){
  {title:'Direct line & commission',lede:'Private — or skip it and we’ll talk.',skip:1,f:[
    T('booking_line',types.indexOf('club')>-1?'VIP / direct line':'Direct line','If different from your phone',{opt:1}),
    T('commission','Your commission','10% · or “to discuss”',{opt:1})]},
- {title:'Have we worked together?',lede:'Have you ever gotten services from Luiso or done a deal with us?',skip:1,f:[
-   {k:'luiso_history',l:'Worked with Luiso before?',t:'choice',single:1,opts:[['Yes'],['No']]},
-   T('luiso_history_detail','If yes, what was it?','A table, yacht, stay, car, deal…',{t:'textarea'})]},
+ {title:'Have we done business together before?',lede:'Tap all that apply.',skip:1,f:[
+   {k:'luiso_history',l:'Have we done business together before?',t:'choice',opts:[["We've done business"],["I've received a service"],['Not yet']]},
+   T('luiso_history_detail','What was it?','A table, yacht, stay, car, deal…',{t:'textarea',opt:1})]},
  {kind:'review',title:'Look right?'},
  {kind:'done'});
  return s;
@@ -241,7 +242,7 @@ function steps(){
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fieldHTML(f){
- if(f.k==='luiso_history_detail'&&(V.luiso_history||[]).indexOf('Yes')<0) return '';
+ if(f.k==='luiso_history_detail'&&!hasLuisoHistory()) return '';
  if(f.two) return '<div class="two">'+f.two.map(fieldHTML).join('')+'</div>';
  if(f.t==='chips'){
    var cur=V[f.k]||[];
@@ -262,12 +263,11 @@ function fieldHTML(f){
 function allFields(){var out=[];steps().forEach(function(s){(s.f||[]).forEach(function(f){if(f.two)out=out.concat(f.two);else out.push(f)})});return out}
 function summaryRows(){
  var rows=[[types.length>1?'Offerings':'Offering',typeNames()]];
- allFields().forEach(function(f){if(f.k==='luiso_history_detail'&&(V.luiso_history||[]).indexOf('Yes')<0)return;var v=V[f.k];if(Array.isArray(v))v=v.join(', ');if(v&&String(v).trim())rows.push([(f.tid&&types.length>1?nameOf(f.tid)+' · ':'')+f.l.replace(/\?$/,''),v])});
+ allFields().forEach(function(f){if(f.k==='luiso_history_detail'&&!hasLuisoHistory())return;var v=V[f.k];if(Array.isArray(v))v=v.join(', ');if(v&&String(v).trim())rows.push([(f.tid&&types.length>1?nameOf(f.tid)+' · ':'')+f.l.replace(/\?$/,''),v])});
  return rows;
 }
 function flat(s){var out=[];(s.f||[]).forEach(function(f){if(f.two)out=out.concat(f.two);else out.push(f)});return out}
 function stepValid(s){return flat(s).every(function(f){
- if(f.k==='luiso_history_detail') return (V.luiso_history||[]).indexOf('Yes')<0||String(V[f.k]||'').trim().length>0;
  if(!f.req) return true;
  var v=String(V[f.k]||'').trim();
  if(!v) return false;
@@ -353,8 +353,8 @@ function intakePayload(){
   booking_line:cleanVal('booking_line'),
   commission:cleanVal('commission'),
   luiso_history:(V.luiso_history||[]).join(', '),
-  has_worked_with_luiso:(V.luiso_history||[]).indexOf('Yes')>-1?true:(V.luiso_history||[]).indexOf('No')>-1?false:null,
-  luiso_history_detail:(V.luiso_history||[]).indexOf('Yes')>-1?cleanVal('luiso_history_detail'):'',
+  has_worked_with_luiso:hasLuisoHistory()?true:(V.luiso_history||[]).indexOf('Not yet')>-1?false:null,
+  luiso_history_detail:hasLuisoHistory()?cleanVal('luiso_history_detail'):'',
   consent:consent,
   summary:rows.map(function(r){return {label:r[0],value:r[1]}}),
   summary_text:rows.map(function(r){return r[0]+': '+r[1]}).join('\n'),
@@ -403,11 +403,15 @@ function wire(s){
    var field=flat(s).filter(function(f){return f.k===k})[0];
    if(field&&field.single){
      V[k]=V[k].indexOf(b.dataset.v)>-1?[]:[b.dataset.v];
-     if(k==='luiso_history'&&V[k].indexOf('Yes')<0)delete V.luiso_history_detail;
      still=true;render();return;
    }
    var i=V[k].indexOf(b.dataset.v);
    if(i>-1)V[k].splice(i,1);else V[k].push(b.dataset.v);
+   if(k==='luiso_history'){
+     if(b.dataset.v==='Not yet'&&i<0){V[k]=['Not yet'];delete V.luiso_history_detail}
+     else if(b.dataset.v!=='Not yet'){var ny=V[k].indexOf('Not yet');if(ny>-1)V[k].splice(ny,1);if(!hasLuisoHistory())delete V.luiso_history_detail}
+     still=true;render();return;
+   }
    b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);
  }});
  document.querySelectorAll('[data-type]').forEach(function(b){b.onclick=function(){
