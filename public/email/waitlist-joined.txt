@@ -1,0 +1,12 @@
+You’re in line.
+We’ll write when it’s time.
+Just ask.
+
+Share quietly: {{referral_url}}
+
+luiso.ai · Instagram
+https://luiso.ai · https://instagram.com/luiso.ai
+hello@luiso.ai
+Preferences: {{preferences_url}} · Unsubscribe: {{unsubscribe_url}}
+{{company_address}}
+© Luiso Inc.
