@@ -44,7 +44,7 @@ form{margin-top:18px}
 .visual video{position:relative;z-index:1;flex:none;width:calc(min(50svh,470px)*0.5625);height:min(50svh,470px);aspect-ratio:9/16;object-fit:cover;transform:translateY(-11%);background:#000;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%,#000 72%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 27%,#000 73%,transparent 100%),radial-gradient(ellipse 76% 70% at 50% 48%,#000 52%,transparent 88%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 28%,#000 72%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 27%,#000 73%,transparent 100%),radial-gradient(ellipse 76% 70% at 50% 48%,#000 52%,transparent 88%);mask-composite:intersect}
 .sound,.playpause{position:fixed;bottom:22px;z-index:5;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);color:rgba(255,255,255,.75);display:grid;place-items:center;cursor:pointer;padding:0;opacity:.55;transition:opacity .45s ease,transform .45s ease,visibility .45s,border-color .25s,color .25s}
 .sound{right:22px}
-.playpause{left:22px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px) scale(.92)}
+.playpause{right:58px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(4px) scale(.92)}
 .playpause.show{opacity:.55;visibility:visible;pointer-events:auto;transform:none}
 .sound:hover,.sound:focus-visible,.playpause.show:hover,.playpause.show:focus-visible{opacity:1;border-color:rgba(0,225,101,.6);color:#fff;outline:none}
 .sound svg,.playpause svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -54,7 +54,7 @@ form{margin-top:18px}
 .playpause .icon-play{display:none}
 .playpause.paused .icon-play{display:block}
 .playpause.paused .icon-pause{display:none}
-@media(max-width:820px){.sound{right:16px;bottom:64px}.playpause{left:16px;bottom:64px}}
+@media(max-width:820px){.sound{right:16px;bottom:64px}.playpause{right:52px;bottom:64px}}
 footer{position:relative;z-index:3;text-align:center;color:#7d838a;font-size:14px;padding-top:18px}
 footer a{color:#7d838a;text-decoration:none;margin:0 14px}footer a:hover{color:#fff}
 @media(max-width:820px){
@@ -117,7 +117,7 @@ footer a{color:#7d838a;text-decoration:none;margin:0 14px}footer a:hover{color:#
 <button type="button" class="sound" id="sound-btn" aria-label="Sound" aria-pressed="false">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/><path class="slash" d="M16 9l6 6M22 9l-6 6"/></svg>
 </button>
-<!-- Play/pause opposite the speaker (Luis Dec 19, 2026): appears after 8-10s of the first reproduction. -->
+<!-- Play/pause next to the speaker, same size (Luis Dec 19, 2026): appears after 9s of the first reproduction. -->
 <button type="button" class="playpause" id="play-btn" aria-label="Pause video" aria-hidden="true" tabindex="-1">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path class="glyph icon-pause" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="glyph icon-play" d="M8 5.5v13l11-6.5z"/></svg>
 </button>
